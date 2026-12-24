@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: dim_ordem
+    description: "Dimensao ordem de manutencao."
+    columns:
+      - name: ordem_id
+        data_tests: [not_null, unique]
+
+  - name: dim_equipamento
+    description: "Dimensao equipamento."
+    columns:
+      - name: equipamento_id
+        data_tests: [not_null, unique]
+
+  - name: dim_local_funcional
+    description: "Dimensao local funcional (planta/linha/area)."
+    columns:
+      - name: local_funcional_id
+        data_tests: [not_null, unique]
+
+  - name: dim_centro_custo
+    description: "Dimensao centro de custo, com o membro NAO_INFORMADO."
+    columns:
+      - name: centro_custo_id
+        data_tests: [not_null, unique]
+
+  - name: dim_elemento_custo
+    description: "Dimensao elemento de custo."
+    columns:
+      - name: elemento_custo_id
+        data_tests: [not_null, unique]
+
+  - name: dim_calendario
+    description: "Dimensao calendario (uma linha por dia)."
+    columns:
+      - name: data_id
+        data_tests: [not_null, unique]
+
+  - name: fct_custo_ordem
+    description: "Fato de custo. Grao: uma linha de custo primario lancado em uma ordem de manutencao. Exclui liquidacao."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: lancamento_id
+        data_type: string
+        data_tests: [not_null, unique]
+      - name: ordem_id
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_ordem')
+                field: ordem_id
+      - name: equipamento_id
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_equipamento')
+                field: equipamento_id
+      - name: local_funcional_id
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_local_funcional')
+                field: local_funcional_id
+      - name: centro_custo_id
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_centro_custo')
+                field: centro_custo_id
+      - name: elemento_custo_id
+        data_type: string
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_elemento_custo')
+                field: elemento_custo_id
+      - name: data_id
+        data_type: int
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_calendario')
+                field: data_id
+      - name: data_lancamento
+        data_type: date
+      - name: ano_fiscal
+        data_type: int
+      - name: periodo
+        data_type: int
+      - name: valor_brl
+        data_type: decimal(18,2)
+        data_tests: [not_null]
+      - name: quantidade
+        data_type: decimal(18,3)
+
+  - name: fct_nota_manutencao
+    description: "Fato de notas de manutencao. Grao: uma nota (sem duplicatas)."
+    columns:
+      - name: nota_id
+        data_tests: [not_null, unique]
+      - name: equipamento_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_equipamento')
+                field: equipamento_id
+
+  - name: mart_custo_mensal_local
+    description: "Custo mensal por local funcional, com acumulado. Pronto para Power BI."
+
+  - name: mart_ranking_equipamento
+    description: "Ranking de equipamentos por custo total."

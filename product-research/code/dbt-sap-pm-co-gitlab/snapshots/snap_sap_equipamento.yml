@@ -1,0 +1,7 @@
+snapshots:
+  - name: snap_sap_equipamento
+    relation: ref('stg_sap_equi')
+    config:
+      unique_key: equipamento_id
+      strategy: check
+      check_cols: [descricao, local_funcional_id]

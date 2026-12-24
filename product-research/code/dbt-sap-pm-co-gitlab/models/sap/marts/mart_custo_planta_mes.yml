@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: mart_custo_planta_mes
+    description: "Custo de manutencao por planta, mes e tipo de ordem (ficha de regras numero 1)."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - planta
+              - ano_mes
+              - tipo_ordem
+    columns:
+      - name: planta
+        data_tests:
+          - not_null
+      - name: ano_mes
+        data_tests:
+          - not_null
+      - name: tipo_ordem
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['PM01', 'PM02', 'PM03']
+      - name: custo_total
+        data_tests:
+          - not_null
+      - name: custo_acumulado_ano
+        description: "Acumulado do ano por planta, somando todos os tipos de ordem. O valor se repete em cada linha de tipo no mesmo mes; nao somar esta coluna."

@@ -1,0 +1,10 @@
+.venv/
+target/
+logs/
+dbt_packages/
+profiles.yml
+criar.ps1
+!ci/profiles.yml
+.claude/
+.user.yml
+__pycache__/

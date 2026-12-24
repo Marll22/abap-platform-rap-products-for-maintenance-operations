@@ -1,0 +1,16 @@
+version: 2
+
+seeds:
+  - name: seed_centro_custo
+    description: "Cadastro de centros de custo (simulado). KOSTL precisa ficar como texto para manter os zeros a esquerda."
+    config:
+      column_types:
+        KOSTL: string
+        NOME_CENTRO_CUSTO: string
+
+  - name: seed_elemento_custo
+    description: "Cadastro de elementos de custo (simulado). KSTAR precisa ficar como texto para manter os zeros a esquerda."
+    config:
+      column_types:
+        KSTAR: string
+        NOME_ELEMENTO_CUSTO: string

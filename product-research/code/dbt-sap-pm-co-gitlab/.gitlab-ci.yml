@@ -1,0 +1,35 @@
+# Roda o dbt a cada Merge Request. Configure em Settings > CI/CD > Variables:
+#   DBT_DATABRICKS_HOST, DBT_DATABRICKS_HTTP_PATH, DBT_DATABRICKS_TOKEN (marque como Masked)
+stages:
+  - validate
+
+dbt_build:
+  stage: validate
+  image: python:3.13-slim
+  variables:
+    DBT_SCHEMA: "dbt_ci_${CI_MERGE_REQUEST_IID}"
+  before_script:
+    - pip install --quiet dbt-core==1.12.6 dbt-databricks==1.13.0
+  script:
+    - dbt deps --profiles-dir ci
+    - dbt build --profiles-dir ci
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+pages:
+  stage: validate
+  image: python:3.13-slim
+  variables:
+    DBT_SCHEMA: "dbt_docs"
+  before_script:
+    - pip install --quiet dbt-core==1.12.6 dbt-databricks==1.13.0
+  script:
+    - dbt deps --profiles-dir ci
+    - dbt docs generate --static --empty-catalog --profiles-dir ci
+    - mkdir -p public
+    - cp target/static_index.html public/index.html
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

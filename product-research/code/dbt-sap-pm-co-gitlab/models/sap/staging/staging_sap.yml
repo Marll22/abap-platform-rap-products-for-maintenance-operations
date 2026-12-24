@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_sap_qmel
+    description: "Notas de manutencao sem duplicatas (uma linha por nota)."
+    columns:
+      - name: nota_id
+        data_tests: [not_null, unique]
+      - name: tipo_nota
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['M1', 'M2', 'M3']
+
+  - name: stg_sap_aufk
+    description: "Ordens de manutencao tipadas. centro_custo_id fica nulo quando o SAP veio vazio."
+    columns:
+      - name: ordem_id
+        data_tests: [not_null, unique]
+      - name: status_ordem
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['CLSD', 'REL']
+
+  - name: stg_sap_afih
+    columns:
+      - name: ordem_id
+        data_tests: [not_null, unique]
+
+  - name: stg_sap_equi
+    columns:
+      - name: equipamento_id
+        data_tests: [not_null, unique]
+
+  - name: stg_sap_iflot
+    columns:
+      - name: local_funcional_id
+        data_tests: [not_null, unique]
+
+  - name: stg_sap_coep
+    description: "Itens de custo CO tipados, com ordem/centro de custo extraidos do OBJNR."
+    columns:
+      - name: lancamento_id
+        data_tests: [not_null, unique]
+      - name: tipo_objeto
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['OR', 'KS']

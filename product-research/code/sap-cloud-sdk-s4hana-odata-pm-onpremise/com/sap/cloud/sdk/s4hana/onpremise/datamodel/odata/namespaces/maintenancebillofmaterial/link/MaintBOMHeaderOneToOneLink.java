@@ -1,0 +1,59 @@
+/*
+ * Copyright (c) 2024 SAP SE or an SAP affiliate company. All rights reserved.
+ */
+
+package com.sap.cloud.sdk.s4hana.onpremise.datamodel.odata.namespaces.maintenancebillofmaterial.link;
+
+import javax.annotation.Nonnull;
+
+import com.sap.cloud.sdk.datamodel.odata.helper.ExpressionFluentHelper;
+import com.sap.cloud.sdk.datamodel.odata.helper.OneToOneLink;
+import com.sap.cloud.sdk.datamodel.odata.helper.VdmObject;
+import com.sap.cloud.sdk.s4hana.onpremise.datamodel.odata.namespaces.maintenancebillofmaterial.MaintBOMHeader;
+
+/**
+ * Template class to represent entity navigation links of
+ * {@link com.sap.cloud.sdk.s4hana.onpremise.datamodel.odata.namespaces.maintenancebillofmaterial.MaintBOMHeader
+ * MaintBOMHeader} to other entities, where the cardinality of the related entity is at most 1. This class extends
+ * {@link com.sap.cloud.sdk.s4hana.onpremise.datamodel.odata.namespaces.maintenancebillofmaterial.link.MaintBOMHeaderLink
+ * MaintBOMHeaderLink} and provides an additional filter function.
+ *
+ * @param <ObjectT>
+ *            Entity type of subclasses from {@link com.sap.cloud.sdk.datamodel.odata.helper.VdmObject VdmObject}.
+ *
+ */
+public class MaintBOMHeaderOneToOneLink<ObjectT extends VdmObject<?>> extends MaintBOMHeaderLink<ObjectT>
+    implements
+    OneToOneLink<MaintBOMHeader, ObjectT>
+{
+
+    /**
+     * Use the constants declared in each entity inner class. Instantiating directly requires knowing the underlying
+     * OData field names, so use with caution.
+     *
+     * @param fieldName
+     *            OData navigation field name. Must match the field returned by the underlying OData service.
+     */
+    public MaintBOMHeaderOneToOneLink( final String fieldName )
+    {
+        super(fieldName);
+    }
+
+    /**
+     * Query modifier to restrict the result set to entities for which this expression (formulated over a property of a
+     * <b>related</b> entity) evaluates to true. Note that filtering on a related entity does not expand the selection
+     * of the respective query to that entity.
+     *
+     * @param filterExpression
+     *            A filter expression on the related entity.
+     * @return A filter expression over a related entity, scoped to the parent entity.
+     */
+    @Nonnull
+    @Override
+    public ExpressionFluentHelper<MaintBOMHeader> filter(
+        @Nonnull final ExpressionFluentHelper<ObjectT> filterExpression )
+    {
+        return super.filterOnOneToOneLink(filterExpression);
+    }
+
+}

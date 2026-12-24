@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: sap
+    description: "Dados SIMULADOS de SAP PM e CO, carregados como texto em workspace.sap_raw (camada raw)."
+    database: workspace
+    schema: sap_raw
+    tables:
+      - name: iflot
+        description: "Locais funcionais (PM)."
+      - name: equi
+        description: "Equipamentos (PM)."
+      - name: qmel
+        description: "Notas de manutencao (PM). Contem duplicatas plantadas de proposito."
+        columns:
+          - name: qmnum
+            description: "Numero da nota."
+            data_tests:
+              - unique:
+                  config:
+                    severity: warn
+      - name: aufk
+        description: "Ordens de manutencao (PM)."
+      - name: afih
+        description: "Ligacao ordem x equipamento x local x nota (PM)."
+      - name: cobk
+        description: "Cabecalho de documentos CO."
+      - name: coep
+        description: "Itens de documentos CO (custos por objeto)."

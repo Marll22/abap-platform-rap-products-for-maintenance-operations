@@ -1,0 +1,10 @@
+name: treino
+version: '1.0.0'
+profile: treino
+model-paths: ['models']
+seed-paths: ['seeds']
+test-paths: ['tests']
+macro-paths: ['macros']
+snapshot-paths: ['snapshots']
+vars:
+  valor_minimo: 1500

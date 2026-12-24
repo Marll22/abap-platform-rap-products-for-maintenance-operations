@@ -1,0 +1,2918 @@
+# Virtual Data Model and CDS Views
+
+- **Source URL:** https://help.sap.com/docs/SAP_S4HANA_CLOUD/c0c54048d35849128be8e872df5bea6d/fd9c16b784544092be0a3fde292b1846.html
+- **Source Type:** Official Vendor
+- **Format:** WebFetch (extracted Markdown)
+- **Retrieved:** 2026-12-23
+
+---
+
+Page image: https://consent.trustarc.com/get?name=sapglow-close-icon.png
+
+Maintenance Order | SAP Help Portal
+
+# Virtual Data Model and CDS Views
+
+##  Table of Contents
+
+- Virtual Data Model and CDS Views in SAP S/4HANA Cloud Public Edition
+
+- VDM Layers and View Types
+- Naming Conventions in the Virtual Data Model
+- Stability Contracts for CDS Views
+
+- Stability Contract for Extensions (C0)
+- Stability Contract for System-Internal Use (C1)
+- Stability Contract for Remote API Use (C2)
+- Deprecated and Decommissioned CDS Views
+- Supported Capabilities for CDS Views
+- Extracting Data Through CDS Views to SAP BW/4HANA
+- CDS Views
+
+- CDS Views for Asset Management
+
+- CDS Views for Maintenance Management
+
+- Equipment
+- Equipment Data
+- Text for Equipment
+- Functional Location
+- Functional Location Data
+- Text for Functional Location
+- Text for Functional Location Category
+- Text for Technical Object Type
+- Text for ABC Indicator
+- Location Analysis Cube
+- Maintenance Activity Type
+- Text for Maintenance Activity Type
+- Maintenance Notification Activity Data
+- Maintenance Notification Cause Data
+- Maintenance Notification Item Data
+- Maintenance Notification Task Data
+- Maintenance Order Cube with Technical Object
+- Maintenance Order Data
+- Maintenance Order Operation Data (Deprecated)
+- Maintenance Order Operation Data
+- Maintenance Order Actual Cost Data
+- Maintenance Order Change Document
+- Maintenance Order Processing Context
+- Maintenance Order Planning Code
+- Operation Basic Start Date Constraint Type
+- Operation Basic End Date Constraint Type
+- Maintenance Order Suboperation (Value Help)
+- Maintenance Order Component Data
+- Maintenance Component Item Category
+- Maintenance Order Operation Component Costing Relevancy
+- Maintenance Order Operation Component Special Stock Type
+- Purchase Requisition Or Reservation Generation
+- Maintenance Task List Data
+- Maintenance Task List Operation Data
+- Maintenance Package Data
+- Text for Maintenance Package
+- Allocation of Maintenance Packages to Task List Operations Data
+- Maintenance Planner Group
+- Maintenance Strategy Data
+- Text for Maintenance Strategy
+- Measuring Point Data
+- Measurement Document Data
+- Priority Data
+- Text for Priority Data
+- Maintenance Plan Sort Field
+- Text for Maintenance Plan Sort Field
+- Technical Object Authorization Group
+- Text for Technical Object Authorization Group
+- Maintenance Strategy
+- Maintenance Strategy Text
+- Maintenance Plan
+- Maintenance Plan Data
+- Maintenance Item
+- Maintenance Item Data
+- Measurement Document
+- Measuring Point
+- Maintenance Item Object List
+- Technical Objects
+- Technical Report
+- Technical Report - Text
+- Maintenance Plan Scheduling - Query
+- Recipient Location Value Help
+- Maintenance Notification Data
+- Scheduled Calls for Maintenance Plan
+- Maintenance Plan Category Parameter
+- Maintenance Plan Category - Text
+- Maintenance Task List Operation Material
+- Maint Notif Detection Code Grp - Text
+- Maintenance Notification Detection Ctlg
+- Maintenance Notif Detection Cat Grp
+- Maintenance Notification Detection Code
+- Maint Notification Detection Code Group
+- Maintenance Notif Detection Code - Text
+- Maint Notif Detection Catalog - Text
+- Maintenance Notification Dtctn Grp Code
+- Maint Notif Type Detection Ctlg
+- Master Warranty Object Assignment
+- Maintenance Package
+- Maintenance Order Confirmation
+- Location and Account Assignment
+- Data Extraction to Prioritize Maintenance Notification Event
+- Maintenance Notification Risk Assessment - Query
+- Maintenance Plan Scheduling Overview Cube
+- Equipment Install/Dismantle History
+- Maintenance Order Operation Phase Controls
+- Maintenance Call
+- Measuring Point Category
+- Measuring Point Last Measurement Document
+- Maintenance Order Operation and Suboperation
+- Maintenance Order Operation
+- Maintenance Order
+- Maintenance Order Phase Controls
+- Maintenance Planning Plant
+- Equipment Character Values Data Extraction
+- Functional Location Character Values Data Extraction
+- Equipment Category
+- Equipment Category (Value Help)
+- Equipment Time Segment
+- Functional Location Structure
+- Functional Location Category
+- Functional Location Label
+- Functional Location Status
+- Plant Section
+- Technical Object is Equipment or Functional Location
+- Technical Object
+- Technical Object Type
+- Technical Object Type (Value Help)
+- Maintenance Planner Group (Value Help)
+- Functional Location (Value Help)
+- Equipment (Value Help)
+- Maintenance Task List Operation PRT - Cube
+- Data Extraction for Maintenance Order Confirmation
+- Generic Priority
+- Generic Priority Type
+- Maintenance Notification
+- Maintenance Notification Types
+- Notification Priority
+- Notification Priority Type
+- Maintenance Notification Types
+- Equipment Hierarchy Node
+- Maintenance Order Status
+- Data Extraction to Optimize Maintenance Plans
+- Data Extraction for Maintenance Plan Call Object
+- Maintenance Order Phase
+- Maintenance Order Processing Phase
+- Maintenance Order Processing Sub Phase
+- Maintenance Order Change History
+- Maintenance Order Cost
+- Data Extraction for Maintenance Revision
+- CDS Views for SAP Maintenance Assistant
+
+- Mobile Application User
+- Mobile Transaction History - Cube
+- Mobile Transaction History - Query
+- CDS Views for Finance
+
+- CDS Views for Management Accounting and Margin Analysis
+
+- CDS Views for Divisional Accounting
+
+- Profit Center Plan Actuals
+- Profit Centers Actuals
+- Profit Center - Actuals
+- Profit Centers - Plan/Actuals
+- Profit Center
+- Profit Center (Standard Value Help)
+- Profit Center (Value Help)
+- CDS Views for Organizational Changes
+
+- Organizational Change
+- Organizational Change (Value Help)
+- Assignment of Billing Profit Center to Sales Order Item
+- Assignment of Profit Center to Order
+- Assignment of Profit Center to Product
+- Assignment of Profit Center to Project
+- Assignment of Profit Center to Purchase Order Item
+- Assignment of Profit Center to Sales Order Item
+- Assignment of Profit Center to WBS Element
+- Organizational Change Object Type (Value Help)
+- Profit Center Derivation Source Type (Value Help)
+- CDS Views for Financial Planning
+- CDS Views for Inventory Accounting
+
+- Actual Costing Material Value Chain Item
+- Actual Costing Run Result
+- Actual Costing Run Result Activity Data
+- Balance Summary for Material Ledger
+- Component Breakdown Method
+- Cost Breakdown Component
+- Cost Breakdown Method
+- Cost Breakdown Structure
+- Cost Component View
+- Cost Component Assignment
+- Cost Component Assignment (Data Extraction)
+- Cost Component
+- Cost Component (Value Help)
+- Cost Component Group
+- Cost Component Structure
+- Cost Origin Group
+- Cost Origin Group 2
+- Cost Origin Group (Value Help)
+- Cost Origin Type
+- Costing Overhead Group
+- Costing Overhead Group (Value Help)
+- Costing Run Type in Actual Costing
+- Costing Type
+- Costing Type (Value Help)
+- Costing Valuation Variant
+- Costing Valuation Variant (Value Help)
+- Costing Variant
+- Costing Variant (Value Help)
+- Costing Variant (I_SlsDocCostingVariantVH)
+- Costing Version
+- Current Material Valuation Price for Extraction
+- Estimated Cost Costing Run (Value Help)
+- Inventory Amount by Fiscal Period
+- Inventory Price by Key Date (Deprecated)
+- Inventory Price By Key Date 2
+- Inventory Valuation Type (Value Help)
+- Line Item for Material Ledger - Cube
+- Material Cost Estimate Costing Run
+- Material Inventory Ledger with Quantity Structure
+- Material Valuation for Extraction
+- Product Cost Estimate
+- Product Cost Estimate (Data Extraction)
+- Product Cost Estimate Cost Component (Data Extraction)
+- Product Cost Estimate Error Log
+- Product Cost Estimate Item
+- Product Cost Estimate Item (Data Extraction)
+- Product Costing Costing Variant (Value Help)
+- Sales Order Item Cost Estimate
+- Sales Order Item Cost Estimate Item
+- Transaction-Based Material Value Chain Item
+- Valuation Strategy (I_SlsOrdProjValuationStrategy)
+- Valuation Strategy (I_SlsOrdProjValnStrategyStdVH)
+- Work In Progress Quantity Document
+- CDS Views for Overhead Accounting
+
+- Account Assignment Type
+- Accounting Service Document
+- Accounting Service Document ID (Value Help)
+- Accounting Service Document Item
+- Accounting Service Document Item ID (Value Help)
+- Accounting Service Document Type
+- Accounting Service Document Type (Value Help)
+- Budget Availability Control Profile
+- Budget Carrying Cost Center
+- Budget Process
+- Budget Type
+- Business Process
+- Capital Investment Measure Profile
+- Controlling Business Transaction Type
+- Controlling Debit/Credit Code
+- Controlling Object
+- Controlling Object (Value Help)
+- Controlling Object (Value Help) (I_ControllingObjectStdVH)
+- Controlling Object Class
+- Cost Center
+- Cost Center (Value Help)
+- Object ID of a Cost Center for MDI
+- Cost Centers - Actuals
+- Cost Center Actuals - Query
+- Cost Center Activity Type
+- Cost Center Activity Type (Value Help)
+- Cost Center Activity Type Category Text
+- Cost Center Activity Type Control Data
+- Cost Center Budget
+- Cost Center Category
+- Cost Center Category of Activity Type
+- Cost Center Change Log
+- Cost Centers - Plan/Actuals
+- Cost Center Plan and Actual Values - Query
+- Cost Center Review Booklet - Cube
+- Cost Center Review Booklet Budget - Cube
+- Cost Center Statistical Key Figure KPI
+- Cost Center with Semantic Tag Query
+- Data Extraction for Actual Cost Rate
+- Data Extraction for Service Cost Rate
+- Data Extraction for Plan Cost Rate
+- Enterprise Project Settlement Distribution Rule
+- Enterprise Project Settlement Rule
+- Financial Statement Comparison Query
+- Functional Areas - Actuals
+- Internal Order
+- Internal Order (Value Help)
+- Order Processing Group Text
+- P&L - Actuals
+- P&L - Plan/Actual
+- P&L – Plan/Actual/Committed
+- Planning Category
+- Planning Category (I_VirtualPlanningCategory)
+- Profit Center Statistical Key Figure KPI
+- Profit Center with Semantic Tag Query
+- Projects - Actuals
+- Projects - Plan/Actual
+- Source Category Assignment to Plan Category
+- Semantic Tag with Statistical Key Figure
+- Service Contract (Value Help)
+- Service Cost Level
+- Service Cost Rate (Data Extraction)
+- Service Cost Rate (Deprecated)
+- Service Cost Rate 2
+- Statistical Key Figure
+- Statistical Key Figures - Actuals
+- Statistical Key Figure Category
+- Statistical Key Figure Items
+- Statistical Key Figures Per Period
+- Statistical Key Figure Value Item
+- User Parameter for Controlling Area
+- CDS Views for Production Accounting
+
+- CDS Views for Transaction Data
+
+- Actual/Plan/Target Costs by Ledger for Manufacturing Order - Cube
+- Actual/Plan/Target Costs by Ledger for Manufacturing Order - Query
+- Actual/Target Costs by Ledger for Product Cost Collector - Cube
+- Actual/Target Costs by Ledger for Product Cost Collector - Query
+- WIP and Variance for Manufacturing Order - Cube (Non Event-Based)
+- WIP and Variance for Manufacturing Order - Query (Non Event-Based)
+- Production Cost of Manufacturing Order (Non Event-Based)
+- Production Cost by Work Center (Non Event-Based)
+- WIP and Variance for Event-Based Manufacturing Order - Cube
+- WIP and Variance for Event-Based Manufacturing Order - Query
+- WIP and Variance for Event-Based Product Cost Collector - Cube
+- WIP and Variance for Event-Based Product Cost Collector - Query
+- Plan Category for Production Order (Deprecated)
+- Actual/Plan/Target Costs for Manufacturing Order - Cube (Deprecated)
+- Actual/Plan/Target Costs for Manufacturing Order - Query (Deprecated)
+- CDS Views for Master Data
+- CDS Views for Sales Accounting
+
+- Sales Orders - Actuals
+- Functional Areas - Plan/Actual
+- Market Segment - Plan/Actuals
+- Market Segments - Actuals
+- Orders - Plan/Actuals
+- Financial Plan Data
+- Projects - Baseline/EAC/Ongoing
+- Project Profitability
+- Product Profitability
+- Service Orders - Actuals
+- Profitability Segment
+- Actual and Plan Service Margin Item - Query
+- Product and Service Margins 
+- Product Profitability with Production Variances - Query
+- Project Profitability
+- Service Margin - Query
+- Actual and Plan Service Margin Item - Cube
+- G/L Account Line Item based on Sub Ledger Item Type - Cube
+- Product and Service Margins - Cube
+- Product And Service Object Type
+- Product And Service Object Type - Text
+- Margin Analysis Currency Field
+- G/L Account Line Item for Profitability - Cube
+- Service Margin - Cube
+- Derivation Function for Source Ledger
+- Company Margin Comparison Query Template
+- Engagement Project Margin - Cube
+- Customer Project Margin Query
+- Customer Project with Billing Element Query
+- WIP Hours on Project - Query
+- Origin Profit Center on Project - Query
+- Internal Project Overview - Query
+- Enterprise Project Margin - Cube
+- Project with Revenue Margin Overview Query
+- Revenue Project with Billing Element Query
+- Overhead Project Margin - Cube
+- Overhead Project Budget Commitment - Query
+- Enterprise Project Margin Item - Cube
+- Overhead Project Debit Credit - Query
+- Overhead Statistical Project Actual Commitment Overview - Query
+- Engagement Project Margin Items - Cube
+- Internal Project Item Query
+- Product and Service Margins - Query
+- Product and Service Margins - Cube
+- Product Margin - Query
+- Product Profitability Cost Breakdown - Query
+- Product Margin Comparison - Query
+- Product Cost Breakdown Comparison - Query
+- Product Margin - Cube
+- Product Profitability Cost Breakdown - Cube
+- Enterprise Project Billing Element Query
+- Enterprise Project Margin Overview Query
+- Enterprise Project Budget Commitment - Query
+- Contribution Margin Query
+- ETO Project Margin - Cube
+- ETO Project Budget Availability Control - Cube
+- Enterprise Project - Cube
+- Company Margin Query Template
+- Company Margin - Cube (I_CompanyMarginCube)
+- Company Margin - Cube
+- Company Margin Comparison Template Query
+- Company Margin Template Query
+- Fiscal Period Derivation Function
+- Fiscal Year Derivation Function
+- Fiscal Year Quarter Derivation Function
+- Previous Fiscal Year Calendar Date
+- CDS Views for Accounting and Financial Close
+
+- CDS Views for General Ledger Accounting
+
+- CDS Views for Master Data
+
+- Accounting Document (Deprecated)
+- Accounting Document (I_AccountingDocumentStdVH)
+- Accounting Document Category
+- Accounting Document Type
+- Accounting Principle
+- Accrual Engine Accruals Subobject
+- Additional Specifications for Company Code
+- Billing Document Type Hierarchy
+- Billing Document Type Hierarchy Node
+- Cash Flow Statement with Net Income from G/L Account Type
+- Chart of Accounts
+- Compact Journal
+- Company Code Ctry/Reg VAT Registration
+- Company Code Hierarchy
+- Company Code Hierarchy Node
+- Controlling Area
+- Cost Center Activity Type Hierarchy
+- Cost Center Activity Type Hierarchy Node
+- Cost Center Hierarchy
+- Cost Center Hierarchy (Value Help)
+- Cost Center Hierarchy Node
+- Country
+- Country/Region Hierarchy
+- Country/Region Hierarchy Node
+- Currency Role
+- Currency Role of Company Code
+- Currency Roles for Ledger
+- Currency Roles for Ledger (Value Help)
+- Customer Authorization in Company
+- Customer Group Hierarchy
+- Customer Group Hierarchy Node
+- Distribution Channel Hierarchy
+- Distribution Channel Hierarchy Node
+- Division Hierarchy
+- Division Hierarchy Node
+- Debit Credit Code
+- Financial Statement Hierarchy
+- Financial Statement Hierarchy Node
+- Financial Statement Hierarchy (Deprecated)
+- Financial Statement Leaf
+- Financial Statement Version
+- Financial Transaction Type
+- Functional Area
+- Functional Area Hierarchy
+- Functional Area Hierarchy Node
+- Functional Area with Semantic Tag
+- G/L Account Group
+- General Ledger Account
+- General Ledger Account Hierarchy
+- General Ledger Account Hierarchy (I_SemTagGLAccountHierarchy)
+- General Ledger Account Hierarchy (I_GLAccountHierarchyStdVH)
+- G/L Account Authorization in Company
+- G/L Account Hierarchy Node
+- General Ledger Account in Company Code
+- G/L Account in Chart of Accounts
+- G/L Account Type
+- GLAccount Hierarchy Node By Semantic Tag (F_GLAccountHierNodeBySemTag)
+- GLAccount Hierarchy Node By Semantic Tag (I_GLAccountHierNodeBySemTag)
+- G/L Account Line Item (I_GLAccountLineItemStdVH)
+- G/L Accounts By Semantic Tag
+- Global Company
+- Hierarchy Directory
+- Hierarchy Directory Attribute
+- Hierarchy Leaf Node with Semantic Tag
+- Hierarchy Node
+- Hierarchy Node Attribute
+- Industry Hierarchy
+- Industry Hierarchy Node
+- Joint Venture Recovery
+- Journal Entry
+- Journal Entry (Value Help)
+- Journal Entry (I_JournalEntryStdVH)
+- Journal Entry Analyzer - Cube
+- Journal Entry Analyzer - Query
+- Ledger
+- Ledger (Value Help)
+- Ledger Group
+- Manual Accruals Accrual Subobject
+- MultiCurrency Accounting
+- Plant Hierarchy
+- Plant Hierarchy Node
+- Product Group Hierarchy
+- Product Group Hierarchy Node
+- Reconciliation Account Type
+- Sales District Hierarchy
+- Sales District Hierarchy Node
+- Sales Organization Hierarchy
+- Sales Organization Hierarchy Node
+- Segment Hierarchy
+- Segment Hierarchy Node
+- Semantic Tag
+- Source Ledger
+- Supplier Authorization in Company
+- Statistical Key Figure Hierarchy
+- Statistical Key Figure Hierarchy Node
+- Tax Calculation Procedure
+- Tax Code
+- Tax Type
+- CDS Views for Transaction Data
+
+- Accounting Document Item: Operational View
+- Accounting Document Item: Operational View (Additional Ledger)
+- Accounting Document Journal
+- Accounting Document Item Clearing History
+- Actual/Plan Line Item with Semantic Tag
+- Actual Plan for Journal Entry Item
+- Additional Ledger Journal Entry Item
+- Analyze Credit Loss Allowances
+- Anchor Object for Finance Notification Messages
+- Billing Document Type Hierarchy Node
+- Business Transaction Type
+- Cash Flow Statement - Indirect Method for IFRS
+- Cash Journal Document
+- Commercial Project Management Planning Category
+- Company Code Hierarchy Node
+- Company Code User Default Value
+- Controlling Business Transaction Type
+- Currency Translation
+- Exchange Rate
+- Extended Withholding Tax Code (Value Help)
+- Financial Planning Entry Item
+- Financial Planning Entry Item - Cube
+- Financial Statement-based KPIs
+- G/L Account Balance
+- G/L Account Balance Cube (I_GLAcctBalanceCube)
+- G/L Account Balances - Cube (I_GLAccountYearToDateBalanceC)
+- G/L Account Balance Comparison Cube
+- G/L Account Balance with Flow Measure
+- G/L Account Flow by Date Function
+- G/L Account Line Item
+- G/L Account Line Item - Raw Data
+- G/L Account Line Item Cube
+- G/L Account with Semantic Tag
+- G/L Line Item with Semantic Tag - Query
+- GL Account Line Item with Semantic Tag
+- G/L Accounts By Semantic Tag
+- GR/IR Process History
+- Inbox View of GL JE to Be Verified
+- Indirect Tax Items
+- Journal Entry
+- Journal Entry Analyzer
+- Journal Entry: Operational View
+- Journal Entry Item
+- Journal Entry Item Basic
+- Journal Entry Item Browser (C_JournalEntryItemBrowser)
+- Journal Entry Item Browser (I_JournalEntryItemBrowser)
+- Journal Entry Item Cube
+- Journal Entry Item Cube - Plan/Actual
+- Journal Entry to be Verified and Work Item
+- KPIs based on G/L Account Flow
+- Line Item in Inbox View of General Ledger Journal Entries to be Verified
+- Operational Journal Entry Item - Cube
+- Parked Accounting Document
+- Parked Accounts Payable Item
+- Parked Accounts Receivable Item
+- Parked Asset Item
+- Parked General Ledger Item
+- Parked Operational Accounting Document Item
+- Plan Line Item with Semantic Tag
+- Recurring Journal Entry
+- Retrieve Balances for G/L Accounts in Fiscal Period
+- Tax Proposal Posting Header
+- Tax Proposal Posting Item
+- Tax Proposal Posting Tax Data
+- Trial Balance
+- Trial Balance Comparison
+- Trial Balance for API
+- Trigger Object for Finance Notification Step
+- Withholding Tax Code
+- Withholding Tax Income Type
+- Withholding Tax Item
+- Year-to-Date Balances
+- CDS Views for Configuration Data
+
+- Balance Sheet Currency Roles
+- Business Transaction Category
+- Business Transaction Category (Value Help)
+- Business Transaction Type (Value Help)
+- Business Transaction Type (Standard Value Help)
+- Company Code Settings for Ledger
+- CDS Views for Balance of Payments
+
+- Balance of Payments Form
+- Balance of Payments Form Item
+- Balance of Payments Form Item Rule
+- Balance of Payments Form to Country/Region
+- Triangular Deal Relevancy
+- CDS Views for Fiscal Calendar
+
+- Derive Fiscal Years for Posting Date
+- Fiscal Calendar Date
+- Fiscal Calendar Date for Company Code
+- Fiscal Calendar Date for Ledger
+- Fiscal Date Function (Basic)
+- Fiscal Date Function
+- Fiscal Date Function Value
+- Fiscal Date Function Value Help
+- Fiscal Periods For Fiscal Year Variant Without Fiscal Year
+- Fiscal Quarters For Fiscal Year Variant Without Fiscal Year
+- Fiscal Year
+- Fiscal Year for Company Code
+- Fiscal Year Period
+- Fiscal Year Period for Company Code
+- Fiscal Year Period for Ledger
+- Fiscal Years for Posting Dates
+- Fiscal Year Variant
+- Fiscal Year Variant of Ledger Company Code
+- Fiscal Year Week with Next Fiscal Year Week
+- Last Period of Fiscal Year
+- Next Fiscal Period Info of Calendar Date
+- Next Fiscal Time Periods of Calendar Date
+- Previous Fiscal Period to each Fiscal Calendar Date
+- Previous Fiscal Time Periods of Calendar Date
+- Single Fiscal Date Function Value Help
+- Company Codes for Ledger
+- Currency Roles for Ledger
+- Display Tax Pricing Procedure Item
+- Extended Withholding Tax Code
+- Fiscal Year for Ledger
+- Fiscal Year Period for Company Code
+- Fiscal Year Variant (Value Help)
+- G/L Account Line Item (I_GLAccountLineItemStdVH)
+- Inventory Valuation Type
+- Joint Venture Recovery (Value Help)
+- Obsolete Reason of Journal Entry Item
+- Posting Key
+- Special General Ledger Code
+- SubLedger Account LineItem Type
+- Tax Code Rate
+- Tax Jurisdiction
+- User Parameter for Financial Statement Version
+- Valuation Type of Special Stock
+- Alternative GL Account Is Used
+- Amount in Freely Defined Currency
+- Company Code (Value Help)
+- Company Code (Value Help) (I_CompanyCodeStdVH)
+- Fiscal Range Date Function (Value Help)
+- Movement Category
+- Operational Item for Browser
+- The Global ID of a Company Code
+- CDS Views for Asset Accounting
+
+- CDS Views for Master Data
+
+- Master Fixed Asset
+- Fixed Asset
+- Fixed Asset (Time-Dependent Data)
+- Fixed Asset (Ledger-Dependent Data)
+- Fixed Asset (Country-Dependent Data)
+- Fixed Asset Valuation (Ledger-Dependent Data)
+- Fixed Asset National Classification Code
+- Fixed Asset Tax Depreciation Group
+- Fixed Asset Usage Object
+- Asset Revaluation Index
+- CDS Views for Transaction Data
+
+- Asset Accounting Key Figure Group Specification (With Sorting Sequence)
+- Asset Accounting Key Figure Group
+- Asset Accounting Key Figure
+- Asset Balances
+- Asset Balances (Deprecated)
+- Asset Balances Cube
+- Asset Balances Cube (Deprecated)
+- Asset History Sheet
+- Asset History Sheet (Deprecated)
+- Asset History Sheet Cube
+- Asset History Sheet Cube (Deprecated)
+- Depreciation Area User Default Value
+- Selected Currency Branch
+- Selected Currency Branch for Ledger and Company Code
+- CDS Views for Configuration Data
+
+- Depreciation Key
+- Depreciation Profile
+- Depreciation Profile (Value Help)
+- Depreciation Profile Phase Settings
+- Depreciation Profile Phase Level
+- Depreciation Profile Acc Princ Assgnmt
+- Depreciation Profile Acct Principle (Value Help)
+- Asset Depreciation Type
+- Asset Depreciation Phase
+- Depreciation Area
+- Chart of Depreciation
+- Asset Transaction Type
+- Asset Account Determination
+- Asset Class
+- Company Code (Asset Accounting)
+- National Classification Code
+- Tax Depreciation Group
+- CDS Views for Revenue and Cost Accounting
+
+- CDS Views for Contract-Based Revenue Recognition
+
+- CDS Views for Master Data
+
+- Change Type
+- Change Type Text
+- Condition Type Category
+- Condition Type Category Text
+- Contract Balance Posting Category
+- Contract Balance Posting Category Text
+- Contract Balance Posting Level
+- Contract Balance Posting Level Text
+- Contract Category
+- Contract Category Text
+- Contract Posting Mode
+- Contract Status
+- Contract Status Text
+- Current Accounting Period
+- Distinct Type
+- Distinct Type Text
+- Event Type
+- Event Type Text
+- Fulfillment Type
+- Fulfillment Type Text
+- Performance Obligation
+- Performance Obligation Category
+- Performance Obligation Category Text
+- Performance Obligation Deferral Method
+- Performance Obligation Deferral Method Text
+- Performance Obligation Role
+- Performance Obligation Status
+- Performance Obligation Status Text
+- Performance Obligations Without Account Assignment
+- Posting Category
+- Posting Category Text
+- Reconciliation Key
+- Reconciliation Key Status
+- Reconciliation Key Status Text
+- Revenue Accounting Contract
+- Revenue Accounting Deferral Item Category
+- Revenue Accounting Fiscal Year Period
+- Revenue Accounting Invoice Effect Type
+- Revenue Accounting Mapping
+- Revenue Accounting Universal Revenue Recognition Integration Type
+- Start Date Type
+- Start Date Type Text
+- Suspension Reason
+- CDS Views for Transaction Data
+
+- Disaggregation of Recognizable Revenue
+- Disaggregation of Revenue
+- Performance Obligation Change Type Item
+- Posting Item Cube
+- Recognizable Revenue Cube
+- Remaining Performance Obligations
+- Remaining Performance Obligations Cube
+- Remaining Performance Obligations with Time Bands
+- Remaining Performance Obligations with Time Bands Cube
+- Revenue Accounting Universal Revenue Recognition Contract
+- Revenue Accounting Operational Document Item Mapping
+- CDS Views for Joint Venture Accounting
+
+- JVA Valuation Area
+- JVA Valuation Type
+- Cost Object from Valuation Area or Type
+- JIB / JIBE Classes
+- JV Global Company Parameters (JVA JIB or JIBE Subclass)
+- Joint Operating Agreement with the Joint Ventures’ Master Data
+- Joint Operating Agreement with the Joint Ventures’ Master Data (Deprecated)
+- Joint Venture Cost Object Details
+- Joint Venture Cost Object Details (Deprecated)
+- JVA Joint Interest Billing Report
+- Joint Operating Agreement
+- Penalty Category
+- CI Penalties
+- Carried Interest Share
+- Partner Shares
+- Equity Group
+- Valid Investment Group (Equity Type)
+- Joint Venture Master Data Fields
+- Master Data for Joint Venture
+- Joint Venture Text
+- Joint Venture Equity Group Text
+- Joint Operating Agreement Class
+- Joint Venture Equity Type Master
+- Investment Type Description
+- Joint Venture Business Partner
+- Penalty Category Text
+- Cutback Account Mapping Intracompany
+- Cutback Account Mapping Intercompany
+- Cutback Cost Center Mapping Intracompany
+- Cutback Cost Center Mapping Intercompany
+- Cutback WBS Mapping Intracompany
+- Cutback WBS Mapping Intercompany
+- Cutback Order Mapping Intracompany
+- Cutback Order Mapping Intercompany
+- Cutback Chart of Accounts Mapping Intracompany
+- Cutback Chart of Accounts Mapping Intercompany
+- Venture Intercompany Venture
+- CDS Views for Group Reporting
+
+- CDS Views for Master Data
+
+- Consolidation Ad Hoc Item
+- Consolidation Ad Hoc Set
+- Consolidation Ad Hoc Set Breakdown Type
+- Consolidation Ad Hoc Set Item
+- Consolidation Apportionment
+- Consolidation Billing Document Type
+- Consolidation Breakdown By Subassignment
+- Consolidation Breakdown Category
+- Consolidation Breakdown Category Field
+- Consolidation Breakdown Type
+- Consolidation Business Area
+- Consolidation Business Area Hierarchy
+- Consolidation Chart of Accounts
+- Consolidation Combined Controlling Area
+- Consolidation Combined G/L Account
+- Consolidation Combined G/L Chart of Accounts
+- Consolidation Cost Center
+- Consolidation Cost Center Hierarchy
+- Consolidation Country / Region
+- Consolidation Currency Conversion Difference Type
+- Consolidation Currency Translation Method
+- Consolidation Customer
+- Consolidation Customer Group
+- Consolidation Distribution Channel
+- Consolidation Division
+- Consolidation Document Type
+- Consolidation Document Type Business Application
+- Consolidation Document Type Hierarchy
+- Consolidation Financial Statement Item (I_GroupReportingFSItem and I_CnsldtnFinStmntItem)
+- Consolidation Financial Statement Item (I_CnsldtnFSItem_2)
+- Consolidation Financial Statement Item by Time and Version
+- Consolidation Financial Statement Item Category
+- Consolidation Financial Statement Item Group
+- Consolidation Financial Statement Item Hierarchy (I_FinStmntItmHierDir )
+- Consolidation Financial Statement Item Hierarchy (I_CnsldtnFSItemHierarchy_2)
+- Consolidation Financial Statement Item Hierarchy Value Help
+- Consolidation Financial Statement Item Type
+- Consolidation Financial Statement Item Value Help
+- Consolidation Financial Transaction Type
+- Consolidation Financial Transaction Type Hierarchy
+- Consolidation Functional Area
+- Consolidation Functional Area Hierarchy
+- Consolidation Global Parameter
+- Consolidation Group (I_CnsldtnGroup)
+- Consolidation Group (I_CnsldtnGroup_3)
+- Consolidation Group Structure
+- Consolidation Industry
+- Consolidation Investment Method
+- Consolidation Ledger
+- Consolidation Master Data Source
+- Consolidation Material
+- Consolidation Material Group
+- Consolidation Material Hierarchy
+- Consolidation Method
+- Consolidation Order
+- Consolidation Period Category
+- Consolidation Period Category - Text
+- Consolidation Plant
+- Consolidation Posting Level
+- Consolidation Product
+- Consolidation Product Group
+- Consolidation Profit Center
+- Consolidation Profit Center for Elimination
+- Consolidation Profit Center for Elimination Hierarchy Node
+- Consolidation Profit Center for Elimination Node
+- Consolidation Profit Center Hierarchy
+- Consolidation Profit Center Hierarchy Value Help
+- Consolidation Reporting Item (I_CnsldtnRptgItem)
+- Consolidation Reporting Item (I_CnsldtnRptgItem_2)
+- Consolidation Reporting Item Hierarchy (I_CnsldtnRptgItmHierDir )
+- Consolidation Reporting Level
+- Consolidation Reporting Rule Variant Assignment
+- Consolidation Reporting Rule Variant Index
+- Consolidation Reporting Rule Condition
+- Consolidation Sales District
+- Consolidation Sales Organization
+- Consolidation Segment
+- Consolidation Segment for Elimination
+- Consolidation Segment for Elimination Hierarchy Node
+- Consolidation Segment for Elimination Node
+- Consolidation Segment Hierarchy
+- Consolidation Segment Hierarchy Value Help
+- Consolidation Selection
+- Consolidation Subassignment
+- Consolidation Subitem
+- Consolidation Subitem Category
+- Consolidation Supplier
+- Consolidation Task
+- Consolidation Task - Text
+- Consolidation Task Category
+- Consolidation Task Group
+- Consolidation Task Group Assignment
+- Consolidation Task Group - Text
+- Consolidation Task Group Task Assignment
+- Consolidation Task Run Status
+- Consolidation Task Log
+- Consolidation Task Log Item Currency Translation
+- Consolidation Task Log Item Data Entry
+- Cnsldtn Task Log Item Line Validation
+- Cnsldtn Task Log Item Manual Posting
+- Cnsldtn Task Log Item Reclassification
+- Consolidation Task Log Message
+- Consolidation Task Run Status - Text
+- Consolidation Unit (I_CnsldtnUnit_3)
+- Consolidation Unit (I_CnsldtnUnit_4)
+- Consolidation Unit by Time
+- Consolidation Unit by Time and Version
+- Consolidation Unit For Elimination
+- Consolidation Unit for Elimination Hierarchy Node
+- Consolidation Unit Hierarchy
+- Consolidation Unit Hierarchy Node
+- Consolidation Unit Hierarchy Value Help
+- Consolidation Unit Task Run
+- Consolidation Version
+- Consolidation Year Calculator
+- FS Item Cash Flow Selection
+- FS Item Currency Translation Selection
+- FS Item Data Collection Selection
+- FS Item Elimination Selection
+- FS Item Other Selection
+- FS Item Role Selection
+- FS Item Scope Selection
+- Consolidation Reporting Item Hierarchy (I_CnsldtnRptgItemHierarchy_2)
+- Consolidation Billing Document Type Hierarchy
+- Consolidation Distribution Channel Hierarchy
+- Consolidation Division Hierarchy
+- Consolidation Industry Hierarchy
+- Consolidation Material Group Hierarchy
+- Consolidation Plant Hierarchy
+- Consolidation Product Group Hierarchy
+- Consolidation Sales District Hierarchy
+- Consolidation Greenhouse Gas Category
+- Consolidation Greenhouse Gas Data Quality Characteristic
+- Consolidation Greenhouse Gas Energy Classification
+- Consolidation Greenhouse Gas Energy Mix
+- Consolidation Greenhouse Gas Energy Sourcing Type
+- Consolidation Greenhouse Gas Scope
+- Consolidation Greenhouse Gas Scope 2 Calculation Method
+- Consolidation Greenhouse Gas Scope 2 Contractual Instrument
+- Consolidation FS Item Mapping
+- Consolidation FS Item Mapping Assignment
+- Consolidation FS Item Mapping Revision
+- Consolidation FS Item to G/L Account Mapping
+- Consolidation G/L Account Hierarchy
+- Consolidation Subitem 2
+- Consolidation Subitem Category 2
+- Consolidation Subitem Hierarchy
+- Consolidation Country / Region Hierarchy
+- Consolidation Customer Hierarchy
+- Consolidation Customer Group Hierarchy
+- Consolidation Fund
+- Consolidation Fund Hierarchy
+- Consolidation Financial Services Product Group Hierarchy
+- Consolidation Grant
+- Consolidation Grant Hierarchy
+- Consolidation Posting Level Hierarchy
+- Consolidation FS Item Hierarchy Node
+- CDS Views for Transaction Data
+
+- Actual & Budget Comparison – Periodic Group Currency Value
+- Actual & Budget Comparison – Year-to-Date Group Currency Value
+- Actual & Budget Comparison with Reporting Rule – Periodic Group Currency
+- Balance Sheet - Query
+- Balance Sheet with Temporary Node - Query
+- Cash Flow Statement
+- Consolidated Balance Sheet
+- Consolidated P&L by Nature of Expense
+- Consolidation Free Text Answer
+- Consolidation Group Journal Entry Item for Data Extraction
+- Consolidation Node for Elimination Reporting Data Extractor
+- Consolidation Reporting Rule
+- Consolidation Reporting Rule Variant
+- Consolidation Reporting Rule Variant (Value Help)
+- Consolidation Version Relation
+- Consolidation Data Collection Task Document Type Assignment
+- Consolidation Task Log Item Data Input
+- Consolidation Task Log Item Data Process
+- Enhanced Group Report Data Cube
+- Forecast Variance – Periodic Group Currency Value
+- Forecast Variance – Year-to-Date Group Currency Value
+- Forecast Variance with Reporting Rule – Periodic Group Currency Value
+- Group Data Analysis Cube (MatrixConsolidationReportC)
+- Group Data Analysis Cube of Old and New Reporting Logic
+- Group Data Analysis Query of Old and New Reporting Logic
+- Group Data Analysis Query Without Reporting Rules
+- Group Data Analysis Query with Reporting Rules
+- Group Journal Entries Cube
+- Group Report Data Cube
+- Group Data Analysis – Cube (I_CnsldtnGrpJrnlItemC)
+- Group Reporting Data - Cube
+- Group Reporting Data with Reporting Rules
+- GVoA Balance Sheet - Query
+- GVoA Cash Flow Statement Query
+- GVOA - Cube
+- GVoA Income Statement FOEXPN Query
+- GVoA Income Stmnt Natr of Expn Query
+- Hierarchy Elimination for Consldtn Unit
+- Hierarchy Elimination for Profit Center
+- Hierarchy Elimination for Segment
+- Income Statement - Function of Expense
+- Income Statement - Nature of Expense
+- Local/Group Data Analysis Query (Deprecated)
+- Local/Group Data Analysis Query with Reporting Rules (Deprecated)
+- Periodic Overview – Periodic Group Currency Value
+- Periodic Overview - Year-to-Date Group Currency Value
+- Periodic Overview with Reporting Rule – Periodic Group Currency Value
+- Query for Data Visualization
+- Rule-Based Group Data Analysis Cube (I_MatrixConsolidationRptEnhcdC)
+- Rule-Based Group Data Analysis - Cube (I_CnsldtnRuleBsdGrpJrnlItemC)
+- Rule-Based Group Data Analysis - Cube (I_MatrixCnsldtnReportEnhcdC_2)
+- Rule-Based GVoA GVOA - Cube
+- Cash Flow with Temporary Node (Dynamic) - Query
+- Cash Flow with Temporary Node (Static) - Query
+- Function of Expense Temporary Node (Dynamic) - Query
+- Function of Expense Temporary Node (Static) - Query
+- Nature of Expense Temporary Node (Dynamic) - Query
+- Nature of Expense Temporary Node (Static) - Query
+- CDS Views for Contract and Lease Management
+
+- Customizing
+
+- Condition Type
+- Condition Type per Condition Group
+- Contract Subject
+- External Calculation Formula
+- External Condition Purpose
+- Fixed Period
+- Measurement Type
+- Real Estate Contract Type
+- Real Estate Tax Group
+- Real Estate Tax Types
+- Real Estate Valuation Condition Group
+- Real Estate Valuation Rule
+- Term Type
+- Master
+
+- Architecture Object Address
+- Condition Calculation Factors
+- Contract Notice Reason
+- Extractor for Real Estate
+- Extraction for REContract
+- Real Estate Architecture Object
+- Real Estate Contract Object Cashflow
+- Real Estate Conditions
+- RE Condition Calculation Factors
+- Real Estate Contract
+- Real Estate Contract
+- Real Estate Contract Payment Cash Flow
+- Real Estate Contract Subject
+- Real Estate Object Assignments
+- Real Estate Object Assignment Type
+- Real Estate Object Type Details
+- Real Estate Organizational Assignment Term
+- Real Estate Partner Assignments
+- Real Estate Posting Rule Term
+- Real Estate Rentable Object
+- Real Estate Rentable Object Architecture Usage
+- Real Estate Rentable Object Contract Assignment
+- Real Estate Rentable Object Measurement
+- Real Estate Rentable Object Status Object
+- Real Estate Rhythm Term
+- Real Estate Usable Object
+- Real Estate Usable Object Additional Account Assignment
+- Real Estate Usable Object Architecture Usage
+- Real Estate Usable Object Contract Assignment
+- Real Estate Usable Object Leading Account Assignment
+- Real Estate Usable Object Measurement
+- Real Estate Usable Object Status Object
+- Real Estate Usable to Rentable Object Assignment
+- Real Estate Valuation Asset Cash Flow
+- Real Estate Valuation Transfer Cash Flow
+- Real Estate Valuation Liability Cash Flow
+- Real Estate Valuation Rule Condition
+- Real Estate Valuation Straightline Cash Flow
+- Meta
+
+- Condition Amount Reference
+- Frequency Start
+- Frequency Unit
+- Payment Form
+- Pro Rata Method
+- Pro Rata Method Calculation
+- Real Estate Authorization Group
+- Real Estate Object Type
+- Renewal Rule Type
+- Real Estate Valuation Behavior
+- Real Estate Valuation Classification
+- Real Estate Valuation Integration Type
+- Real Estate Valuation Linearization Type
+- Real Estate Valuation Rule Status
+- Real Estate Valuation Status
+- Real Estate Valuation Status Reason
+- Real Estate Valuation Type
+- Start Frequency Week
+- Mixed
+
+- Real Estate Architecture Object Cost Objects Plan Actual - Cube
+- Real Estate Architecture Object Plan Actual - Query
+- Real Estate Architecture Object Type
+- Real Estate Contract Cashflow Report
+- Real Estate Cash Flow - Cube
+- Real Estate Contract Subject Assignments (C_REContractAssignSubjectQ_2)
+- Real Estate Contract Subject Assignments (I_REContractAssignSubjectC_2)
+- Real Estate Generic Rental Object Type
+- Real Estate Generic Rental Object Usage Category
+- Real Estate Generic Rental Object Ownership
+- Real Estate Generic Rental Object Portfolio
+- Real Estate Generic Rental Object Usage Type
+- Real Estate Integration Object to Space Group (Sunset)
+- Real Estate Occupancy for Data Extraction (Sunset)
+- Real Estate Valuation Term
+- Situation Anchor Contract
+- Situation for Contract Reminder
+- Situation Trigger Contract Registration
+- Valid Contract Report
+- Valid Real Estate Contracts
+- CDS Views for Treasury Management
+
+- CDS Views for Cash and Liquidity Management
+
+- Liquidity Item
+- Liquidity Item Text
+- Liquidity Item Hierarchy
+- Liquidity Item Hierarchy Node
+- Cash Flow - Cube
+- Cash Flow - Query
+- Cash Liquidity Forecast Flow
+- Cash Liquidity Actual Flow
+- Cop Item - Cube
+- Certainty Level
+- Planning Level
+- Cash Planning Group
+- Cash Information for G/L Account
+- Delta Extraction Cash Flow
+- Cash Flow Actual Item (Deprecated)
+- Cash Position and Liquidity Forecast Cube
+- Cash Position and Liquidity Forecast Query
+- House Bank Account Linkage
+- House Bank
+- House Bank Basic
+- DEX for House Bank Account Connectivity
+- Bank (I_Bank_2)
+- Bank (I_Bank)
+- Bank Account Change Request
+- Bank Account Change Request with Description
+- Bank Accounts in Change Request
+- Bank Profile
+- Bank Profile - Query
+- Bank Group Profile
+- Bank Group Profile - Query
+- Bank Payments - Cube
+- Bank Payments - Query
+- Memo Record
+- Total and Average Bank Payments - Cube
+- Total and Average Bank Payments - Query
+- Financial Status for Bank Groups - Query
+- Financial Status for Bank Groups - Cube
+- Bank Account Analysis - Cube
+- Bank Account Analysis - Query
+- Bank Fees for Bank Groups - Cube
+- Bank Fees for Bank Groups - Query
+- House Bank Account Analysis - Cube
+- House Bank Account Analysis - Query
+- Email Template for Bank Account Revision
+- Bank Business Partner
+- Risk Business Partner
+- Banks by Rating - Cube
+- Banks by Rating - Query
+- Netting Business Partner
+- Bank Account Balances - Cube
+- Bank Account Balances - Query
+- Bank Account Balances for Period - Cube
+- Bank Account Balances for Period - Query
+- Data Extraction for Bank Account
+- Bank Account Extended with Custom Fields
+- Bank Account Contract Type
+- Bank Account Characteristic
+- Bank Account Status
+- Bank Account Type
+- Master Data for House Bank
+- Bank Account Review Area
+- Bank Account Reviewer
+- Bank Account Review Email Data Provider
+- Power of Attorney for Banking Transactions
+- Power of Attorney Email Data Provider
+- Form Data Provider for POA Predecessor
+- Predecessor Auth Rep Form Data Provider
+- POA Company Code Form Data Provider
+- Form Data Provider for POA Bank Account
+- Form Data Provider for POA Activity
+- POA Header Form Data Provider
+- Form Data Provider for PAR
+- Form Data Provider for PAR Item
+- Form Data Provider for PAR Limit
+- Manage Cash Pools
+- Cash Pool Header Account Assignment
+- Cash Pool Subaccount Assignment
+- House Bank Account
+- CDS Views for Treasury and Risk Management
+
+- CDS Views for System Data
+
+- Treasury Reference Category
+- Product Category
+- Transaction Category
+- Securities Account Category
+- Security Class Stock Category
+- Security Class Quotation
+- Option Put/Call Code
+- Debt Investment Indicator
+- Fixed Variable Interest Category
+- Treasury Counterparty Limit Utilization Base
+- Financial Transaction Processing Category
+- Financial Instrument Activity Category
+- Financial Transaction Flow Category
+- Financial Condition Condition Category
+- Treasury Contract Type
+- Financial Instrument Status
+- Financial Transaction Release Status
+- Financial Transaction Central Clearing Option
+- Financial Transaction Central Clearing Status
+- Financial Transaction Confirmation Status
+- Financial Transaction Counterconfirmation Status
+- Financial Transaction Flow Posting Status (Deprecated)
+- Financial Transaction Flow Fixing Status
+- Financial Transaction Notice Period Unit
+- Status of Interest Rate Adjustment
+- Treasury Payment Request Grouping
+- Financial Transaction Direction
+- Financial Condition Interest Category
+- Hedging Relationship Scenario
+- Financial Transaction Flow Posting Blocking Reason (Deprecated)
+- Financial Transaction Flow Fixing Blocking Reason
+- Financial Transaction General Activity Category
+- Financial Transaction Product Groups
+- Option Settlement Type
+- Option Exercise Type
+- Trade Finance Category
+- CDS Views for Configuration Data
+
+- Financial Transaction Facility Transaction Category - Value Help
+- Treasury Valuation Area
+- Treasury Valuation Class
+- Treasury General Valuation Class
+- Security Account Type
+- Product Type
+
+- Product Type - Value Help
+- Product Type Text
+- Financial Instrument Product Type Supplement
+- Security Class General Classification
+- Bond Classification
+- Security Class Security Type
+- Security Class Fund Type
+- Bank Guarantee Type
+- Transaction Type
+- Portfolio
+- Treasury Hedging Classification
+- Treasury Account Assignment Reference
+- Treasury Position Management Procedure
+- Securities Account Group
+- Market Data: Basis Spread ID
+- Credit Spread ID
+- Reference Entity Attribute
+- Volatility Name Definition (Deprecated)
+- Implied Volatility Identifier
+- Volatility Profile Information (Deprecated)
+- Volatility Profile 2
+- Volatility Type
+- Security Exchange
+- Market Data: Security Price Type
+- Market Data: Currency Pair
+- Treasury Company Code Additional Data
+- Treasury Counterparty Limit Type
+- Treasury Counterparty Limit Product Group
+- Geographical Center of a Country/Region
+- Hedging Relationship Profile
+- Treasury Reversal Reason
+- Financial Condition Condition Type
+- Financial Transaction Flow Type
+- Treasury Update Type
+- Fin Transaction Net Present Value Type
+- CDS Views for Master Data
+
+- Treasury Security Account
+- Security Class
+
+- Security Class Stock
+- Security Class Bond
+- Security Class Condition Item
+- Security Class Basic
+- Stock Subscription Right Investment Certificate Condition
+- Security Class Secondary Index
+- Counterparty
+- Financial Status Financial Position
+- Financial Status Financial Position Group
+- Treasury Counterparty Limit Business Partner Rating Cube
+- Treasury Counterparty Limit Business Partner Rating Query
+- Treasury Market Risk Key Figure Set
+- Foreign Exchange Fixing Reference
+- CDS Views for Transactional Data
+
+- Financial Transaction Data
+
+- Query View for Financial Transaction Credit Line Utilization
+- Cube View for Financial Transaction Credit Line Utilization
+- Value Help for Financial Transaction Facility
+- Financial Transaction
+- Fin. Trans.: Nominal Amount
+- Fin. Trans.: Interest Information
+- Fin. Trans.: Securities Information
+- Financial Transaction Activity
+- Financial Transaction Current Activity
+- Financial Transaction Contract Activity
+- Financial Transaction Activity Category
+- Financial Transaction Condition
+- Fin. Trans. Condition: Single Date
+- Fin. Trans. Condition: Scaled Interest
+- Fin. Trans. Condition: Formula Variable
+- Financial Transaction Flow
+- Financial Transaction Flow: Accounting Payment Information
+- Letter of Credit
+- Query for Bank Guarantee Overview
+- Cube View for Bank Guarantee Overview
+- Facilities
+
+- Treasury Facility Contract
+- Treasury Facility Utilization
+- Query for Credit Line Utilization
+- Cube View for Credit Line Utilization
+- Credit Line
+- Query for Credit Line Drawing Object Utilization
+- Cube View for Credit Line Drawing Object Utilization
+- Credit Line Drawing Object Dimension View
+- Credit Line Drawing Object Utilization - Query
+- Financial Transaction Amount - Query
+- Financial Transaction Amount - Cube
+- Fin. Trans. Amount by Bank Group - Query
+- Fin. Trans. Amt on Single Date - Query
+- Fin. Trans.: Histl/Fcstd Fee Amt - Query
+- Fin Trans Histl Fcst Fee - Query
+- Fin Trans Histl Fcst Fee - Cube
+- Financial Transaction Option Underlying Allocation
+- Financial Transation Underlying Flow
+- Financial Transaction
+- Financial Transaction - Value Help
+- Treasury Reference
+- Financial Transaction Currency Pair (Value Help)
+- Financial Transaction Situation
+- Treasury Position Values Cube
+- Treasury Ledger Transaction
+- Treasury Ledger Transaction Flow
+- Treasury Ledger Transaction Flow DEX
+- Treasury Position Identifier
+- Treasury Ledger Position
+- Treasury Accounting Position
+- Class Position in Securities Account
+- Maturity Profile Cash Flow Data Cube
+- Treasury Ledger Position with Values
+- Treasury Book Value for Manual Valuation
+- FX Exposure Version
+- Hedge Accounting
+
+- Hedging Relationship
+- Hedged Item
+- Hedging Instrument
+- Query View for Maturity Profile
+- Financial Status Cube
+- Financial Position Query
+- Financial Status Query
+- Financial Status 2
+- Financial Status History - Query
+- Financial Status History 2
+- Risk Management
+
+- Treasury Financial Object
+- Treasury Counterparty Limit Overview Cube
+- Treasury Counterparty Limit Overview Query
+- Treasury Market Risk Key Figure Value Cube
+- Treasury Market Risk Key Figure Value Query
+- Treasury Value at Risk Query
+- Financial Transaction Net Present Value
+- Financial Transaction NPV - Cube
+- Financial Transaction NPV - Query
+- CDS Views for Market Data
+
+- Market Data Reporting Date Function
+- Market Data Query for FX Rate
+- Market Data: FX Rate Cube View
+- Market Data: Currency Pair
+- Market Data Query for Basis Spread
+- Basis Spread Value Cube View
+- Market Data Query for Credit Spread
+- Credit Spread Value Cube View
+- Market Data Query for Reference Interest Rate
+- Market Data Cube View for Reference Interest Rate
+- Reference Interest Rate
+- Reference Interest Rate Value
+- Market Data Query for Security Price
+- Market Data: Security Price Cube View
+- Market Data Query for Implied Volatility
+- Implied Volatility Cube View
+- Historic Exchange Rate Volatility Query
+- Historic Exchange Rate Volatility Cube
+- Historic Security Price Volatility Query
+- Historic Security Price Volatility Cube
+- Historic Interest Rate Volatility Query
+- Historic Interest Rate Volatility Cube
+- CDS Views for Financial Operations
+
+- Accounting Clerk
+- CDS Views for Bill of Exchange
+- CDS Views for Receivables Management
+
+- Accounts Receivable Aging Grid
+- Accounts Receivable Aging Grid Cube
+- Bank Statement Header
+- Bank Statement Item
+- Bank Statement Item Reprocessing Reason
+- Bank Statement Item Reprocessing Reason (Dimension)
+- Details of a Bank Statement Item
+- Correspondence Type
+- Days Beyond Terms
+- Days Beyond Terms Cube
+- Days Sales Outstanding
+- Days Sales Outstanding Cube
+- Digital Payment Type (Value Help)
+- Email Template Data Provider
+- Email Template for Balance Confirmation
+- FI Customer Invoice Email Data Provider
+- Future Receivables
+- Future Receivables Cube
+- G/L Perspective of AR Aging Grid - Cube
+- G/L Perspective of AR Aging Grid - Query
+- G/L Perspective of AR Aging Grid with Global Currency - Query
+- Installment Items for Terms of Payment
+- One-Time Account Data for Customer Items
+- One-Time Data for Journal Entry Item
+- Overdue Receivables
+- Overdue Receivables Cube
+- Payment Advice Header
+- Payment Advice Item
+- Payment Advice Company Code (Value Help)
+- Payment Blocking Reason
+- Payment Difference Reason
+- Receivable Financing Status
+- Receivable Financing Status (Value Help)
+- Reprocessing Rate of Incoming Payments
+- Tolerance Group for Customer and Supplier
+- Tolerance Group for Group of Users
+- Total Receivables
+- Total Receivables Cube
+- User Assignment to User Tolerance Group in Accounting
+- CDS Views for Collections Management
+
+- Collection Group
+- Collection Priority
+- Collection Segment
+- Collection Progress Query
+- Customer Contact Attribute
+- Collection Progress - Cube
+- Promise to Pay Overview - Cube
+- Collections Profile
+- Collections Invoice Memory
+- Collections Invoice Situation Template
+- Business Partner Collection Profile Assignment
+- Collection Segment Assignment
+- Resubmissions in Collections Management
+- Collections Machine Learning Inference
+- Collections Machine Learning Training
+- Collection Worklist Item
+- Promise to Pay Attributes
+- CDS Views for Credit Evaluation and Management
+
+- Business Partner Credit Group
+- Credit Account Additional Information
+- Credit Account Information Category
+- Credit Case Contact
+- Credit Control Area
+- Credit Control Area (Value Help)
+- Credit Exposure Items
+- Credit Management Account
+- Credit Management Business Partner
+- Credit Management Risk Class
+- Credit Management Segment
+- CreditManagement Block Reason
+- Credit Mgmt Account Credit Limit
+- Customer Credit Group
+- Information Type at Credit Mgmt Account
+- Credit Decision Versus Sales Order Query
+- Credit Account Extended
+- Credit Account With To Do Query
+- Credit Decision Document Query
+- Credit Limit Request Query
+- Credit Limit Utilization with Threshold
+- Credit Decision Vs Sales Order V2 Query
+- Credit Decision Versus Sales Order - Cube
+- Credit Account Extended
+- Credit Account With To Do - Cube
+- Credit Decision Document - Cube
+- Credit Limit Request - Cube
+- Customer Credit Utilization - Cube
+- Credit Account With To Do V2 Query
+- Credit Decision Document V2 Query
+- Credit Decision Vs Sales Order V2 - Cube
+- Credit Account With ToDo V2 - Cube
+- Credit Decision Document V2 - Cube
+- Credit Check Rule
+- Category of a Documented Credit Decision
+- Calculation Rule for Credit Score and Limit
+- Credit Segment
+- DCD Approval Hierarchy Situation
+- Credit Limit Request Approval Template
+- Credit Management Payment Behavior by Sender
+- Credit Risk Class
+- Business Partner Groups
+- Calculation Rule for Credit Score and Limit (Value Help)
+- Credit Check Rules
+- Data Extraction of Credit Profile
+- Data Extraction of Credit Accounts
+- DCD Approval Situation
+- Business Partner in Credit Management
+- Credit Risk Class Change
+- Credit Worthiness Change
+- Credit Limit Change
+- Approval Step Status
+- Approval Step Status (Value Help)
+- Approver Group
+- Payment Behavior Newest Key Figures
+- CDS Views for Dispute Resolution
+
+- Case Attributes
+- Case Individual Status
+- Case Reason
+- Case Status
+- Case Status Profile
+- Case Type
+- Dispute Case Contact
+- Linked Objects of a Dispute Case
+- Root Cause
+- Open and Closed Dispute Cases
+- Open Dispute Processing Days
+- Open Dispute Case
+- Promise To Pay Overview
+- Resolved Dispute Case
+- Solved Dispute Case Status Duration - Query
+- Dispute Case Situation Template
+- Open and Closed Dispute Cases - Cube
+- Open Dispute Case - Cube
+- Open Dispute Processing Time - Cube
+- Resolved Dispute Case - Cube
+- Solved Dispute Status Duration - Cube
+- Dispute Case
+- CDS Views for Dunning
+
+- Dunning Area
+- Dunning Area (Value Help)
+- Dunning Blocking Reason
+- Dunning Key
+- Dunning Level Distribution
+- Dunning Level Distribution Cube
+- Dunning Entry
+- Dunning Entry Item
+- CDS Views for Collections and Dispute Automation
+
+- CDS Views for Collection Process
+
+- Basic Rule Node Assignment
+- Account Classification
+- Activity
+- Activity Direction
+- Activity for Account
+- Activity Result
+- Activity Type
+- AR Accountant Group
+- Assignment of Company Code to Segment
+- Assignment of Segment to Segment Group
+- Assignment of Segment to Segment Group (Value Help)
+- Basic Rule
+- Basic Rule (Value Help)
+- Branch Office of Business Partner
+- Business Partner Category
+- Business Partner Duplicate
+- Business Partner Type
+- Business User (Value Help)
+- Collection Account
+- Collection Account (Value Help)
+- Collection Business Partner
+- Collection Segment
+- Collection Segment (Value Help)
+- Collections Agent Team
+- Collections Agent Team (Value Help)
+- Company Code Assigned to Business Partner Hierarchy (Value Help)
+- Company Code
+- Company Code (Value Help)
+- Company Code of Business Partner
+- Credit Item Assigned to Promise to Pay
+- Customer
+- Company Codes of Customer
+- Dispute Related to Activity
+- Disputes of Account
+- Disputes of Account (Value Help)
+- Head Office of Business Partner (Value Help)
+- Installment Plan Item
+- Mapping of Company Code
+- Note Type (Value Help)
+- Accounting Document Origin
+- Original FI Company Code
+- Payment Behavior Rating
+- Payment Difference Reason
+- Posting Class
+- Posting Subclassification
+- Priority of Worklist Item
+- Processing Status
+- Promise to Pay
+- Promise to Pay (Value Help)
+- Promise to Pay of Account
+- Promise to Pay Related to Activity
+- Range Option
+- Range Option (Value Help)
+- Range Sign
+- Range Sign (Value Help)
+- Receivable Item Assigned to Promise to Pay
+- Receivable Item
+- Receivable Item of Account
+- Receivable Item of Task
+- Receivable Payable Item
+- Relation Type
+- Segment Group
+- Segment Group (Value Help)
+- Segment of Business Partner
+- Status
+- Status of Promise to Pay
+- Status of Promise to Pay (Value Help)
+- Task
+- Task of Account
+- Task Processor Team
+- Task Reason
+- Task Status
+- Technical Users (Value Help)
+- Value List Origin
+- Worklist
+- CDS Views for Dispute Resolution
+
+- Activation Status of Dispute Feature
+- Additional Information for Dispute Processing Step
+- Custom and Standard Processing Step Status of Dispute
+- Dispute
+- Dispute Category
+- Dispute Decision
+- Dispute Decision of Receivable Item (Value Help)
+- Dispute Priority
+- Dispute Priority (Value Help)
+- Dispute Processing Step
+- Dispute Processing Step (Value Help)
+- Dispute Processor Team
+- Dispute Processor Team (Value Help)
+- Dispute Reason
+- Dispute Reason of Receivable Item (Value Help)
+- Disputed Receivable Item
+- Escalation Reason of Dispute
+- Escalation Reason of Dispute (Value Help)
+- Mapping of Dispute Reason to Category
+- Mapping of Processing Step Status
+- Receivable Item Related to Dispute
+- Resubmission Activity of Dispute
+- Resubmission for Dispute
+- Resubmission Status of Dispute
+- Standard Processing Step Status of Dispute
+- Standard Processing Step Status of Dispute (Value Help)
+- Status of Evaluate Processing Step
+- CDS Views for SEPA Mandates
+
+- SEPA Mandate
+- SEPA Application Types
+- SEPA Mandate Application Text
+- SEPA Mandate for Financial Accounting
+- SEPA Mandate Sender Type Text
+- SEPA Mandate Status
+- SEPA Mandate Status Change Reason
+- SEPA Mandate Status Change Reason Text
+- SEPA Mandate Status Text
+- SEPA Mandate Usage
+- SEPA Payment Type
+- SEPA Payment Type Text
+- CDS Views for Settlement Management
+
+- Condition Contract
+
+- Condition Contract
+- Condition Contract (Value Help)
+- Royalty Condition Contracts (Value Help)
+- Condition Contract Business Volume Selection Criteria
+- Condition Contract Condition Usage
+- Condition Contract Settlement Calendar
+- Condition Contract Supplier List (Value Help)
+- Condition Contract Plant List (Value Help)
+- Supplier Condition Contracts (Value Help)
+- Customer Condition Contracts (Value Help)
+- Condition Contract Settlement Detailed Statement
+- Detailed Statement for Billing Documents
+- Detailed Statement for Goods Receipt
+- Detailed Statement for Supplier Invoice
+- Condition Contract Extraction
+- External Sales Commissions (Value Help)
+- Condition Contracts for Supplier Rebates (Value Help)
+- Condition Contracts for Sales Rebates (Value Help)
+- Condition Document
+- Predecessor (Value Help)
+- Settlement Document
+
+- Settlement Document
+- Settlement Document (Value Help)
+- Settlement Document Item
+- Settlement Document Item (Value Help)
+- Settlement Document Bank Data
+- Settlement Document Customer Pricing Element
+- Settlement Document Item Customer Pricing Element
+- Settlement Document Supplier Pricing Element
+- Settlement Document Item Supplier Pricing Element
+- Settlement Document Partner
+- Settlement Document Item Partner
+- Settlement Document Plain Long Text
+- Settlement Document Item Plain Long Text
+- Settlement Document Extraction
+- Personnel Settlement Document
+
+- Personnel Settlement Document
+- Personnel Settlement Document Item
+- Personnel Settlement Document Item (Value Help)
+- Personnel Settlement Document Pricing Element
+- Personnel Settlement Document Item Pricing Element
+- Personnel Settlement Document Extraction
+- Freight Cost Allocation Document
+
+- Freight Cost Allocation Document Extraction
+- Freight Cost Allocation Document
+- Freight Cost Allocation Pricing Element
+- Freight Cost Allocation Document Item
+- Freight Cost Allocation Item Pricing Element
+- Configuration Data
+
+- Condition Contract
+
+- Condition Contract Type
+- Condition Contract Type (Value Help)
+- Condition Contract Process Variant
+- Condition Contract Process Variant (Value Help)
+- Condition Contract Process Variant Contract Type Assignment
+- Condition Contract Process Variant Sales Area Assignment
+- Condition Contract Process Variant Purchasing Org Assignment
+- Condition Contract Classification Type
+- Business Volume Field Combination Type Field Assignments
+- Business Volume Field Combination Set
+- Business Volume Selection Groups
+- Business Volume Table Groups
+- Amount Field Group
+- Settlement Management Document
+
+- Settlement Document Type
+- Settlement Document Type (Value Help)
+- Settlement Document Type (Freight Cost Allocation) (Value Help)
+- Settlement Process Type
+- Settlement Process Type (Value Help)
+- Assignment for Settlement Document Type
+- Settlement Application Status
+- Settlement Application Status (Value Help)
+- Settlement Application Status Group
+- Assignment of Settlement Status to Application Status Groups
+- Text Determination Procedure for Header
+- Text Object Type for Header
+- Text Object Type Assignment for Header
+- Text Determination Procedure for Item
+- Text Object Type for Item
+- Text Object Type Assignment for Item
+- Settlement Business Process Variant
+- Settlement Document Incompleteness Reason
+- Settlement Blocking Reason Code
+- Settlement Activity Reason
+- Freight Cost Allocation Document Item (Value Help)
+- Freight Cost Allocation Document (Value Help)
+- Settlement Compensation Reason
+- Sales Specific Product Group 1
+- Sales Specific Product Group 2
+- Sales Specific Product Group 3
+- Sales Specific Product Group 4
+- Sales Specific Product Group 5
+- Personnel Settlement Document Type (Value Help)
+- Fix Value Data
+
+- Condition Contract
+
+- Condition Contract Business Volume Sign
+- Business Volume Document Category
+- Business Volume Field Combination Type
+- Business Volume Field Combination Allowed Sign
+- Condition Contract Item Category
+- Condition Contract Settlement Type
+- Condition Contract Purpose Category
+- Condition Contract Source Document Category
+- Condition Contract Partial Settlement Category
+- Condition Contract Settlement Lock Status
+- Condition Contract Type Usage Block
+- Condition Contract Supplier Settlement Category
+- Condition Contract Eligible Category
+- Condition Contract Partner Category
+- Condition Contract Inactive State
+- Condition Contract Process Category
+- Condition Contract Accrual Reversal Status
+- Condition Contract Approval Process
+- Pricing Determination Relevance Category
+- Condition Contract Changeability
+- Condition Contract Accrual Source
+- Settlement Date Usage
+- Condition Contract Accrual Reversal Category
+- Condition Contract Activation Status
+- Settled Business Volume Document Category
+- Condition Contract Manual Settlement Allowance Category
+- Condition Contract Settlement Lock Status
+- Condition Document Item Activation Status
+- Condition Document Worker Settlement Category
+- Condition Document Supplier Invoice Delivery Cost Category
+- Condition Contract Accrual Source Document Category
+- Settlement Calculation Method
+- Settlement Management Document
+
+- Settlement Data Extraction Category (Value Help)
+- Settlement Document Type Variant (Value Help)
+- Settlement Management Document Account Type
+- Settlement Document Accounting Transfers
+- Customer Settlement Status
+- Customer Settlement Document Category
+- Customer Item Settlement Status
+- Pricing Application Category (Value Help)
+- Missing Tax Code Error Handling Category (Value Help)
+- Settlement Tax Code Determination Category (Value Help)
+- Tax Code Tax Type Check Category (Value Help)
+- Settlement Business Process Category
+- Settlement Category
+- Settlement Document Collection Category
+- Settlement Classification Category
+- Posting Partner Category
+- Logistics Data Entry Category
+- Settlement Date Category
+- Settlement Document Category
+- Settlement Management Document Collection Status
+- Settlement Document Sign Adjustment
+- Settlement Management Document Category
+- Settlement Document is Collective Document Code
+- Settlement Document Item Cancelled
+- Settlement Document Item Statistical Property
+- Settlement Document List Item Category
+- Document Item Collection Status for Settlement Management
+- Settlement Management Document Item Distribution Category
+- Settlement Management Document Item Status
+- Document Item Category for Settlement Management
+- Settlement Document Partner Category
+- Settlement Document Preceding Category
+- Settlement Process Category
+- Settlement Document Source Category
+- Settlement Document Subsequent Category
+- Settlement Document Summarization Category
+- Additional Reference Document Category
+- Reference Document Category
+- Supplier Settlement Status
+- Supplier Item Settlement Status
+- Supplier Settlement Document Category
+- Combined Settlement Posting Status
+- Cross-Company Settlement Category
+- Document Intrastat Relevance
+- Item Intrastat Relevance
+- Item Distribution Status
+- Item Settlement Document Collection Relevance
+- Settlement Management Output Category
+- Freight Cost Allocation Accounting Transfer Status
+- Freight Cost Allocation Business Process Category
+- Source Document Category
+- Preceding Document Category
+- Freight Cost Allocation Reference Document Category
+- Freight Cost Allocation Additional Reference Document Category
+- Document UI Behavior Category
+- Settlement Management Document Partner Reversal Category
+- Settlement Management UI Maintenance Scope Category
+- Settlement Management Product Based Document Partner Category
+- Settlement Management Authorization Category
+- Settlement Management Adjustment Category
+- Settlement Item Weight Volume Level Category
+- Personnel Settlement Accounting Transfer Status
+- Personnel Settlement Business Process Category
+- Reporting Display Variant
+- Reporting Usage of a Settlement Document
+- CDS Views for Invoice Management
+
+- Accounts Payable Aging Grid
+- Accounts Payable Aging Grid Cube
+- Aging Analysis
+- Aging Analysis Cube
+- Cheque Book
+- Days Payable Outstanding
+- Days Payable Outstanding Cube
+- Forecast Lines of Recurring Supplier Invoice
+- G/L Items in Recurring Supplier Invoice Template
+- One-Time Account Data for Supplier Items
+- Outgoing Cheque
+- Payment Block Level
+- Payment Method for Country
+- Payment Program Control
+- Payment Proposal Blocked Financial Account
+- Payment Proposal Item
+- Payment Proposal Payment
+- Payment Reason for Purpose Codes
+- Payment Terms and Payment Terms Conditions
+- Recurring Supplier Invoice Template
+- State Central Bank Payment Reason
+- Withholding Tax in Recurring Supplier Invoice Template
+- Payment Method for Company Code
+- CDS Views for Convergent Invoicing and Contract Accounting
+
+- CDS Views for Convergent Invoicing
+
+- CDS Views for Transaction Data
+
+- Billable Item Main Data Raw
+- Billable Item Main Data Raw Excepted
+- Billable Item Main Data Billable
+- Billable Item Main Data Billable Excepted
+- Billable Item Main Data Billed
+- Billing Document Header
+- Billing Document Item
+- Billing Document Payment Data Items
+- Billing Document Object Relationships
+- Billing Document Source Items
+- Billing Document Tax Items
+- Invoicing Document Header
+- Invoicing Document Item
+- Invoicing Document Sources
+- Invoicing Document Postings
+- Invoicing Document Offsetting Items
+- Invoicing Document Charges and Discounts
+- Invoicing Document History of Charges and Discounts
+- Invoicing Document Object Relationships
+- Billing Plan
+- Billing Plan Item
+- Billing Request
+- Billing Request Item
+- CDS Views for Configuration Data
+
+- Invoicing Category
+- Charge/Discount Key for Invoices
+- Billing Cycle
+- Scheduling
+- Partner Settlement Rule
+- Invoicing Status of Billing Document
+- Creation Method of Billing Document Item
+- Billing Item Types
+- Origin Process of Billing Document
+- Reversal Reason of Billing Document
+- Invoicing Lock in Billing Document
+- Billing Plan Category
+- Creation Mode of Billing Plan
+- Amount Determination Date Type for Billing Plan
+- Amount Determination Type of Billing Plan
+- Billing Plan Item Category
+- Adjustment Reason of Billing Plan Item
+- Price Date Type for Billing Plan
+- Status of Billing Plan Item
+- Type of Billing Plan Item
+- Billing Plan Status
+- Billing Plan Type
+- Billing Process
+- Subprocess of Billing
+- Billing Request Category
+- Billing Request Reason
+- Billing Request Status
+- Billing Request Type
+- Billing Type
+- Billable Item Class
+- Billable Item Cost Type
+- Billable Item Cost Subtype
+- Discount/Charge Key for Billable Items
+- Source Transaction Type
+- Dependent Item Type
+- Intercompany Settlement Procedure
+- Intercompany Settlement Type
+- Intercompany Settlement Subtype
+- Type of Accrual/Deferral Posting - Individual Procedure
+- Stamp Tax Posted (Italy)
+- Control of Invoicing Unit
+- Category of Invoice Correction
+- Creation Mode of Invoicing Document
+- Invoicing Item Type
+- Creation Method for Invoice Item
+- Source Document Item Category
+- Reversal Reason for Invoicing Documents
+- Type of Technical Billing/Invoicing Document
+- Invoicing Function
+- Action Code for Offsetting
+- Offsetting Category
+- Offsetting Procedure
+- Preliminary Invoice Category
+- Invoicing Process
+- Reference Document Type for Posting Documents
+- Source Document Category
+- Source Document Type
+- Invoicing Type
+- Relevant for Revenue Accounting
+- Preliminary Invoice Status
+- Type of Tax Date
+- Type of Tax Calculation
+- CDS Views for Templates
+- CDS Views for Contract Accounting
+
+- CDS Views for Master Data
+
+- Contract Account
+- Contract Account Partner
+- Contract Account Partner Invoicing Charge and Discount
+- Contract Accounting Provider Contract
+- Contract Accounting Provider Contract Item
+- Contract Accounting Provider Contract Technical Resource
+- Provider Contract
+- Provider Contract Item
+- CDS Views for Transaction Data
+
+- Contract Accounting Creditworthiness
+- Contract Accounting Creditworthiness Item
+- Contract Accounting Document
+- Contract Accounting Document (Cube)
+- Contract Accounting Document Business Partner Item
+- Contract Accounting Document Business Partner Item (Cube)
+- Contract Accounting Document General Ledger Item
+- Contract Accounting Document General Ledger Item Payment Data
+- Contract Accounting Dunning Header
+- Contract Accounting Dunning Item
+- Contract Accounting Dunning Notice Header
+- Contract Accounting Installment Plan
+- Contract Accounting Installment Plan Item
+- Contract Accounting Open Item List
+- Contract Accounting Open Item List Item
+- Contract Accounting Overdue Item
+- Contract Accounting Payment Lot
+- Contract Accounting Service Disconnection Request
+- Contract Accounting Service Disconnection Request Item
+- Contract Accounting Service Reconnection Request
+- Contract Accounting Write-Off Document
+- Contract Accounting Write-Off History
+- CDS Views for Configuration Data
+
+- Contract Account Category
+- Contract Accounting Account Assignment Category
+- Contract Accounting Account Determination Code
+- Contract Accounting Account Determination Transaction Key
+- Contract Accounting Account Assignment Distribution Code
+- Contract Accounting Adjustment Request Reason
+- Contract Accounting Alternative Exchange Rate Set Code
+- Contract Accounting Application Area
+- Contract Accounting Authorization Group
+- Contract Accounting Authorization Group Object
+- Contract Accounting Authorization Type
+- Contract Accounting Business Lock Reason
+- Contract Accounting Business Process
+- Contract Accounting Business Transaction Activity
+- Contract Accounting Business Transaction Process
+- Contract Accounting Business Partner Additional Lock Existence Code
+- Contract Accounting Business Partner Invoice Item Status
+- Contract Accounting Business Partner Invoice Status
+- Contract Accounting Business Partner Posting Lock Existence Code
+- Contract Accounting Business Transaction Document Type
+- Contract Accounting Business Transaction Object
+- Contract Accounting Business Transaction Relationship
+- Contract Accounting Cash Security Deposit Status
+- Contract Accounting Charges Schema
+- Contract Accounting Charge Type
+- Contract Accounting Clearing Category
+- Contract Accounting Clearing Information
+- Contract Accounting Clearing Reason
+- Contract Accounting Clearing Restriction Code
+- Contract Accounting Clearing Status
+- Contract Accounting Collection Agency
+- Contract Accounting Collections Master Data Group
+- Contract Accounting Collection Step
+- Contract Accounting Collection Strategy
+- Contract Accounting Company Code Group
+- Contract Accounting Correspondence Activity Code
+- Contract Accounting Correspondence Type
+- Contract Accounting Correspondence Variant
+- Contract Accounting Credit Posting Origin
+- Contract Accounting Creditworthiness Item Status
+- Contract Accounting Creditworthiness Origin
+- Contract Accounting Default Clearing Restriction Code
+- Contract Accounting Direct Debit Limit Calculation Mode
+- Contract Accounting Dispute External Caller Code
+- Contract Accounting Dispute Type
+- Contract Accounting Document Class
+- Contract Accounting Document Container Document Item Reference Type
+- Contract Accounting Document Container Reference Type
+- Contract Accounting Document Origin Code
+- Contract Accounting Document Supplement
+- Contract Accounting Document Transaction Class
+- Contract Accounting Document Type
+- Contract Accounting Document Version
+- Contract Accounting Doubtful or Value Adjustment Code
+- Contract Accounting Dunning Charge and Interest Posting Code
+- Contract Accounting Dunning Exception Reason
+- Contract Accounting Dunning Level
+- Contract Accounting Dunning Level Category
+- Contract Accounting Dunning Master Data Origin
+- Contract Accounting Dunning Notice Group
+- Contract Accounting Dunning Procedure
+- Contract Accounting Dunning Procedure Category
+- Contract Accounting Dunning Valuation Status
+- Contract Accounting Euro Conversion Status
+- Contract Accounting Factoring Clearing Check Status
+- Contract Accounting Factoring Receivable Status
+- Contract Accounting House Bank Reference
+- Contract Accounting Incoming Payment Method
+- Contract Accounting Installment Plan Category
+- Contract Accounting Installment Plan Deactivation Reasons
+- Contract Accounting Interest Code
+- Contract Accounting Internal Posting Reason Code
+- Contract Accounting Main Transaction
+- Contract Accounting Negative Posting Control Code
+- Contract Accounting Non-Deductible Input Tax Code
+- Contract Accounting Original Statistical Item Code
+- Contract Accounting Other Tax Codes
+- Contract Accounting Outgoing Payment Method
+- Contract Accounting Overdue Item Origin
+- Contract Accounting Partner Settlement Status
+- Contract Accounting Payment Billing Status
+- Contract Accounting Payment Exception Reason
+- Contract Accounting Payment Master Data Origin
+- Contract Accounting Payment Method
+- Contract Accounting Payment Pre-Notification Code
+- Contract Accounting Payment Specification Category
+- Contract Accounting Period Code
+- Contract Accounting Posting Reason
+- Contract Accounting Promise to Pay Reason
+- Contract Accounting Promise to Pay Withdrawal Reason
+- Contract Accounting Rating Area
+- Contract Accounting Receivable Adjustment Reason
+- Contract Account Partner Relationship Type
+- Contract Accounting Requested Special Period for GL Transfer
+- Contract Accounting Return Reason
+- Contract Accounting Revenue Accounting Service Type
+- Contract Accounting Revenue Accounting Reference Type
+- Contract Accounting Revenue Accounting Transfer Record Origin
+- Contract Accounting Revenue Distribution Status
+- Contract Accounting Reversal Reason
+- Contract Accounting Rounding Item Code
+- Contract Accounting Security Deposit Document Business Partner Item Status
+- Contract Accounting Security Deposit Document Category
+- Contract Accounting Security Deposit Request Reason
+- Contract Accounting Security Deposit Reversal Reason
+- Contract Accounting SEPA Pre-Notification Requirement Code
+- Contract Accounting SEPA Pre-Notification Origin Code
+- Contract Accounting Service Disconnection Request Status
+- Contract Accounting Service Reconnection Request Status
+- Contract Accounting Statistical Item Code
+- Contract Accounting Subapplication
+- Contract Accounting Subledger Application
+- Contract Accounting Subscription Charge Type
+- Contract Accounting Substitute Document Category
+- Contract Accounting Subtransaction
+- Contract Accounting Tax Determination Code
+- Contract Accounting Tax Supplement Storage Location
+- Contract Accounting Tolerance Group
+- Contract Accounting Transfer Reason
+- Contract Accounting Withholding Tax Category
+- Contract Accounting Withholding Tax Supplement
+- Contract Accounting Workflow Check Process
+- Contract Accounting Workflow Check Reason
+- Contract Accounting Write-Off Reason
+- Payment Condition
+- Provider Contract Category
+- Provider Contract Item Change Reason
+- Provider Contract Migration Status
+- Provider Contract Sender
+- Provider Contract Sender Category
+- Provider Contract Status
+- Provider Contract Type
+- CDS Views for Value Help
+- CDS Views for Governance, Risk, and Compliance for Finance
+
+- CDS Views for International Trade
+
+- Trade Classification Numbers
+
+- Commodity Code for Key Date
+- Customs Tariff Number for Key Date
+- Control Class for Key Date
+- Trade Classification
+
+- Product Commodity Code for Key Date
+- Product Customs Tariff Number for Key Date
+- Product Commodity Code Data Extraction
+- Product Legal Control Classification for Key Date
+- Trade Compliance
+- Intrastat
+
+- CDS Views for Intrastat Provider of Information
+
+- Intrastat Provider of Information
+- Company Codes
+- Plants
+- CDS Views for Product Footprint Management
+
+- Company Code Address
+- Goods Movement Document
+- Plant Address
+- Physical Stock Inventory
+- Footprints by Plant and Product (Deprecated)
+- Footprints by Plant, Product, and Supplier (Deprecated)
+- Footprints of Transactional Data
+- Footprints by Plant, Product, and Supplier on Specific Date
+- Footprints by Plant and Product on Specific Date
+- Transaction Data Footprint Breakdown by GHG Category
+- Footprint of Transactional Data Breakdown by GHG Category
+- Sustainability Mode of Transport
+- Sustainability Mode of Transport (Value Help)
+- GHG Category
+- GHG Category (Value Help)
+- GHG Scope
+- GHG Scope (Value Help)
+- GHG Scope 2 Calculation Method
+- GHG Scope 2 Calculation Method (Value Help)
+- GHG Scope 2 Contractual Instrument
+- GHG Scope 2 Contractual Instrument (Value Help)
+- GHG Data Quality Characteristic
+- GHG Data Quality Characteristic (Value Help)
+- GHG Energy Sourcing Type
+- GHG Energy Sourcing Type (Value Help)
+- GHG Energy Mix
+- GHG Energy Mix (Value Help)
+- GHG Energy Classification
+- GHG Energy Classification (Value Help)
+- CDS Views for Human Resources
+
+- Employee Utilization Rate
+- Time Recording Data
+- Time Sheet
+- Text Table for Timesheet Record Long Text
+- Time Overview of a Work Agreement (From Manage Workforce Availability API)
+- Workforce Person Details
+- Person Work Agreement Details
+- Mapping Between Work Agreement Internal and External IDs
+- Person WorkAgreement Details for Key Date
+- Person Work Agreement Organization Details
+- Person Work Agreement Manager for a Given Date
+- Work Agreement Status
+- Work Agreement Planned Working Time
+- Work Agreement Service Cost Level
+- Service Performer to Supplier
+- Timesheet Status - Text
+- Timesheet Rejection Reason - Text
+- Timesheet Work Location
+- Timesheet Work Location - Text
+- Timesheet Overtime Category
+- Timesheet Overtime Category - Text
+- Text Table for Workagreement Job
+- Text Table for Organizational Unit
+- Text table for Workagreement Status
+- Task Type for Timesheet
+- Task Type for Timesheet - Text
+- Task Type Relevance for Timesheet
+- Task Type Relevance for Timesheet - Text
+- Availability Information of a Work Agreement
+- Work Assignments
+- Service Cost Level of Work Assignment
+- External IDs of Work Assignment and Workforce Person
+- Workforce Person
+- Work Assignment Details of a Workforce Person
+- Search Help for Work Agreements (Value Help)
+- Workforce Person Data Source
+- Workforce Person Mappings
+- Workforce Person Association Target (Value Help)
+- Workforce Person Skill Tags
+- CDS Views for Developer Extensibility
+
+- Workforce Person
+- Work Assignments
+- Work Assignment Details
+- Work Assignment Address Details
+- Work Assignment Payment Details
+- Workforce Person Service Cost Level
+- Assignment Work Order Details
+- Workforce Person Skill Tag
+- Workforce Person Address Details
+- CDS Views for Data Products
+
+- Workforce Person
+- Assignment Work Order Details
+- Work Assignment Address Details
+- Work Assignment Payment Details
+- Work Assignments
+- Workforce Person Assignment Details
+- Workforce Person Service Cost Level
+- Workforce Person Skill Tag
+- CDS Views for Manufacturing
+
+- CDS Views for Production Planning and Control
+
+- CDS Views for Production Engineering
+
+- CDS Views for Basic Production Resource / Tools Data
+
+- Production Resource Tool Category
+- Production Resource Tool Category
+- Production Resource Tool Category - Text
+- Production Resource Tool Category Text
+- Production Resource Tool Control Profile
+- Production Resource Tool Control Profile Text
+- Production Resource Type
+- Production Resource Type Text
+- Production Resource Usage
+- Production Resource Usage Text
+- Production Resource Tool Group
+- Production Resource Group Text
+- Production Resource Tool Master Data
+- Production Resource Tool Master Data by Internal Key
+- Production Resource Tool Text
+- Production Resource Tool Standard Text
+- Production Resource Document/ Production Tool Document
+- Production Resource Material/ Production Tool Material
+- Miscellaneous Production Resource/Tool Data
+- Production Resource Equipment/ Production Tool Equipment
+- Measuring Point for Production Resource/ Tool
+- Production Resource Tool Standard Text Description
+- CDS Views for Basic Routing Data
+
+- Activity Alternative Text
+- Activity Description Origin Type
+- Activity Description Origin Type Text
+- Manufacturing Bill of Operations
+- Manufacturing Bill Of Operations Change State
+- Manufacturing Bill Of Operations Operation
+- Manufacturing Bill of Operations Operation Change State
+- Manufacturing Bill Of Operations Operation - BOM Item Change State
+- Manufacturing Bill Of Operations Sequence
+- Manufacturing Bill Of Operations Material Assignment
+- Manufacturing Bill of Operations: Change State of Material Assignment
+- Manufacturing Bill of Operations Operation: Change State of Production Resource Tool
+- Manufacturing Bill of Operations Sequence Change State
+- Manufacturing Bill of Operations: Suboperation Change State
+- Standard Value Help for Manufacturing Bill of Operations
+- Bill of Operations Sequence Operation Assignment
+- Production Routing Main Header
+- Production Routing Header
+- Production Routing Operation Subordinate Operation
+- Production Routing Component Allocation
+- Production Routing Material PRT Assignment
+- Production Routing Document PRT Assignment
+- Production Routing Material Assignment
+- Production Routing Equipment PRT Assignment
+- Production Routing Miscellaneous PRT Assignment
+- Production Routing Inspection Characteristic Assignment
+- Bill of Operations Application Code
+- Bill of Operations Application Text
+- Bill of Operations Type
+- Bill of Operations Type Text
+- Bill of Operations Status
+- Bill of Operations Status Text
+- Bill of Operations Usage
+- Bill of Operations Usage Text
+- Bill of Operations Group
+- Lead Time Reduction Strategy
+- Lead Time Reduction Strategy Text
+- Operation Control Profile
+- Operation Control Profile Text
+- Operation Date Offset Reference Code
+- Operation Date Offset Reference Code Description
+- Operation External Processing Code
+- Operation External Processing Text
+- Operation Setup Type
+- Operation Setup Type Text
+- Operation Setup Group
+- Operation Setup Group Text
+- Operation Setup Group Category
+- Operation Setup Group Category Text
+- Operation Standard Text
+- Operation Standard Text Description
+- Sequence Category
+- Sequence Category Text
+- Sequence Scheduling Alignment
+- Sequence Scheduling Alignment Text
+- Production Version
+- Standard Value Help for Production Version
+- Production Version Group
+- Production Version
+- CDS Views for Basic Work Center Data
+
+- Employee Suitability
+- Employee Suitability Text
+- Employee Wage Group
+- Employee Wage Group Text
+- Factory Calendar
+- Factory Calendar Text
+- Location
+- Location Group
+- Location Group Text
+- Machine Type
+- Machine Type Text
+- Standard Value Help for Production Lines
+- Shift Definition Code
+- Shift Definition Text
+- Shift Grouping
+- Shift Grouping Text
+- Shift Number
+- Shift Sequence
+- Shift Sequence Text
+- Standard Work Formula Parameter
+- Standard Work Formula Parameter Text
+- Work Break
+- Work Break Schedule
+- Work Break Schedule Text
+- Work Center
+- Work Center Text
+- Work Center by Semantic Key
+- Work Center Text By Semantic Key
+- Standard Value Help for Work Center by Semantic Key
+- Work Center Capacity
+- Standard Value Help for Capacity
+- Standard Value Help for Capacity by Semantic Key
+- Work Center Category
+- Work Center Category Text
+- Work Center Cost Center
+- Work Center Location
+- Work Center Location Group
+- Work Center Location Group Text
+- Work Center Responsible
+- Standard Value Help for Work Centers
+- Work Day Rule Text
+- Work Day Rule
+- Work Center Hiererchy Header
+- Work Center Hierarchy Structure
+- Bill of Operations
+- BOO Material Assignment
+- BOO Operation Internal ID
+- Bill of Operations Basic Operation Data Extraction
+- BOO Material Assignment Change State Data Extraction
+- Work Center Quantity Calculation Formula
+- Work Center Capacity
+- Work Center Pooled Capacity Allocation
+- Work Center Capacity Intervals
+- Workcenter Capacity Shift Details
+- CDS Views for Production Planning
+
+- CDS Views for Master Planning
+
+- Active Planned Independent Requirement
+- Active Planned Independent Requirement Item
+- Planned Independent Requirement Item History
+- Active Planned Independent Requirement Type
+- Active Planned Independent Requirement Text
+- Independent Requirement Type
+- Planned Independent Requirement by Internal Key
+- Planned Independent Requirement Item by Internal Key
+- Product Forecast Requirements Split
+- Product Forecast Requirements Split - Value Help
+- Forecast Period Type
+- PIR Calling Application Code
+- CDS Views for Capacity Planning
+
+- Available Capacity Interval
+- Available Capacity Shift
+- Available Capacity Type Code
+- Available Capacity Type Text
+- Capacity Category
+- Capacity Category Text
+- Capacity
+- Capacity Text
+- Capacity Requirement
+- Capacity Requirement Confirmation Code
+- Capacity Requirement Confirmation Text
+- Capacity Requirement Item
+- Capacity Requirement Item Capacity
+- Capacity Requirement Origin
+- Capacity Requirement Origin Text
+- Capacity Requirement - Standard Value Help
+- Capacity Responsible Planner
+- Capacity Responsible Planner Text
+- Responsible Planner Group
+- Scheduling Type
+- Scheduling Type Text
+- CDS Views for Material Requirements Planning
+
+- BOM Explosion Date
+- Material Procurement Category
+- Material Procurement External Type
+- Material Procurement External Type
+- Material Procurement Profile
+- Material Procurement Type
+- Material Procurement Type To Category
+- Master Data Related Issues of an MRP Run
+- MRP Area
+- MRP Area - Value Help
+- MRP Area Category
+- MRP Area Planning File Entry
+- MRP Area Storage Location
+- MRP Area Subcontractor
+- MRP Area Plant
+- MRP Controller
+- MRP Controller - Value Help
+- MRP Group
+- MRP Group Control Parameter
+- MRP Plant Control Parameters
+- MRP Lot-Sizing Procedure
+- MRP Lot-Sizing Procedure - Value Help
+- MRP Material Shortage Definition
+- MRP Planning Period
+- Schedule Line for MRP Planning Period
+- MRP Planning Scenario
+- MRP Planning Scenario Status
+- MRP Procedure
+- MRP Type
+- MRP Type - Value Help
+- Planned Order
+- Action Control for Planned Order
+- Action Control for Planned Order - Value Help
+- Planned Order Category Code
+- Planned Order Component
+- Planned Order Production Supervisor - Value Help
+- Planned Order Type
+- Planned Orders - Standard Value Help
+- Product Planning Strategy
+- Planning Strategy Group
+- Planning Strategy Group - Value Help
+- Product MRP Area
+- Source of MRP Master Data Issue
+- Planned Order Capacity
+- Dependent Requirements Type
+- MRP Relevance of Dependent Requirement
+- Storage Costs Percentage Code
+- MRP Change Request Reason
+- MRP Change Request Priority
+- MRP Change Request Rejection
+- Range of Coverage Profile
+- Period Profile for Safety Time
+- MRP Relevance of Product Safety Time
+- MRP Safety Stock Method
+- Scheduling Float Profile
+- Scheduling Float Profile - Value Help
+- MRP Exception Message
+- MRP Element Category
+- Processing Action for Planned Order
+- Time Dependent Stock Levels
+- CDS Views for Production Operations (Execution and Control)
+
+- CDS Views for Discrete and Process Manufacturing
+
+- Manufacturing Order
+- Manufacturing Order for Extraction
+- Manufacturing Order - Standard Value Help
+- Manufacturing Order – Long Text
+- Manufacturing Order with Status
+- Manufacturing Order Status
+- Manufacturing Order Category
+- Manufacturing Order Confirmation
+- Material Document Items of Mfg Order Confirmation
+- Manufacturing Order Sequence
+- Manufacturing Order Sequence - Standard Value Help
+- Manufacturing Order Sequence - Long Text
+- Manufacturing Order Type
+- Manufacturing Order Item
+- Manufacturing Order Item Serial Number
+- Manufacturing Order Operation
+- Manufacturing Order Operation - Standard Value Help
+- Manufacturing Order Operation - Value Help
+- Manufacturing Order Operation - Long Text
+- Manufacturing Order Operation with Status
+- Manufacturing Order Operation Component
+- Manufacturing Order Component - Long Text
+- Manufacturing Order Component with Status
+- Manufacturing Order Operation Trigger Point
+- Mfg Order Operation Production Resource Tool
+- Manufacturing Order Documented Goods Movement
+- Manufacturing Order Importance
+- Manufacturing Order Document Link
+- Order Header
+- Order Category
+- Order Type
+- Order Type - Value Help
+- Order Type Details
+- Logistics Orders - Standard Value Help
+- Production Scheduling Profile
+- Production Scheduling Profile - Value Help
+- Production Supervisor
+- Production Supervisor - Standard Value Help
+- Reporting Period Code
+- Variance Reason Code
+- Failed Goods Movement
+- Failed Goods Movement Item
+- Confirmation Group
+- Application Origin for Order Confirmation
+- Order Confirmation Type
+- Confirmation Record Type
+- Final Confirmation Type
+- Failed Actual Cost Calculation
+- Failed Confirmation of Manufacturing Orders
+- Log for Failed Confirmation of Manufacturing Orders
+- Group of Failed Confirmation of Manufacturing Orders
+- Batch Split Type
+- Material Component Discontinuation Type
+- Trigger Point Usage
+- Scheduling Reduction Level
+- CDS Views for Discrete Manufacturing
+
+- Production Order Header
+- Production Order - Standard Value Help
+- Production Order Component
+- Production Order Confirmation
+- Production Order Document Link
+- Production Order by Internal ID
+- Production Order Item
+- Production Order Operation
+- Production Order Operation - Value Help
+- Individual Capacity of Production Order Operation
+- PRT of a Production Order
+- Production Order Sequence
+- Production Order Sequence - Value Help
+- Production Order Trigger Point
+- Production Order Type
+- Production Order Type - Standard Value Help
+- Serial Number of Production Order Item
+- CDS Views for Process Manufacturing
+
+- Control Recipe Destination
+- Control Recipe Destination Type
+- Individual Capacity of Process Order Operation
+- CDS Views for Kanban
+
+- CDS Views for Production Supply Area
+
+- Production Supply Area
+- Production Supply Area Value Help
+- Production Supply Area Text
+- Production Supply Area 2
+- Production Supply Area 2 Text
+- Production Supply Area Addresses 2
+- CDS Views for Kanban Control Cycle
+
+- Kanban Control Cycle
+- Kanban Control Cycle Value Help
+- Kanban Control Cycle Category
+- Kanban Control Cycle Category Value Help
+- Kanban Control Cycle Category Text
+- Kanban Control Cycle Lifecycle Status
+- Kanban Control Cycle Lifecycle Status Value Help
+- Kanban Control Cycle Lifecycle Status Text
+- Kanban Control Cycle External Procurement Replenishment Strategy
+- Kanban Control Cycle External Procurement Replenishment Strategy Value Help
+- Kanban Control Cycle External Procurement Replenishment Strategy Text
+- Kanban Control Cycle In-House Production Replenishment Strategy
+- Kanban Control Cycle In-House Production Replenishment Strategy Value Help
+- Kanban Control Cycle In-House Production Replenishment Strategy Text
+- Kanban Control Cycle Stock Transfer Replenishment Strategy
+- Kanban Control Cycle Stock Transfer Replenishment Strategy Value Help
+- Kanban Control Cycle Stock Transfer Replenishment Strategy Text
+- Kanban Control Cycle Output
+- Product Master Data for Kanban Control Cycle
+- Kanban Status Code
+- Kanban Status Code Text
+- Kanban Container
+- Kanban Container Detailed Quantity
+- Kanban Container Calculation Type
+- Kanban Container Calculation Type Text
+- Kanban Container Error (Deprecated)
+- Kanban Container Status
+- Kanban Container Status Value Help
+- Kanban Container Status Text
+- Kanban Container Status Sequence
+- Kanban Container Status Sequence Text
+- Kanban Container Replenishment Trigger Logic
+- Kanban Container Replenishment Trigger Logic Text
+- Kanban Container Event Driven Error Log
+- Kanban Container Classical Error Log
+- Kanban Delivery
+- Kanban Card
+- Kanban Card Print Control
+- Kanban Card Print Control Text
+- Kanban Replenishment Strategy Type
+- Kanban Replenishment Strategy Type Value Help
+- Kanban Replenishment Strategy Type Text
+- Kanban External Procurement Control Type
+- Kanban External Procurement Control Type Text
+- Kanban Stock Transfer Control Type
+- Kanban Stock Transfer Control Type Text
+- Kanban In-House Production Control Type
+- Kanban In-House Production Control Type Text
+- Kanban Calculation Adoption Strategy
+- Kanban Calculation Error Log
+- Kanban Calculation Change Proposal
+- Kanban Calculation Requirement Type
+- Kanban Calculation Dependent Requirements Selection Rules
+- Kanban Calculation Requirement Distribution
+- Kanban Calculation Profile
+- Kanban Calculation Profile Text
+- Kanban Calculation Delete Initial Containers
+- Kanban Calculation Delete Initial Containers - Text
+- Kanban Calculation Delete Locked Containers
+- Kanban Calculation Delete Locked Containers - Text
+- Kanban Calculation Locking Sequence
+- Kanban Calculation Locking Sequence - Text
+- Kanban Calculation New Container Locking
+- Kanban Calculation New Container Locking - Text
+- Kanban Calculation Number Assignment
+- Kanban Calculation Number Assignment - Text
+- Kanban Calculation Smoothing Type
+- Kanban Calculation Smoothing Type - Text
+- Kanban Calculation Unlocking Sequence
+- Kanban Calculation Unlocking Sequence - Text
+- CDS Views for Kanban Summarized JIT Call
+
+- Kanban Summarized JIT Call
+- Kanban Summarized JIT Call Value Help
+- Kanban Summarized JIT Call Item
+- Summarized JIT Call Message Processing Status
+- Summarized JIT Call Message Processing Status Text
+- Summarized JIT Call Email Data Provider
+- JIT Call Time Definition
+- JIT Call Profile
+- JIT Call Profile Text
+- JIT Call Delivery
+- JIT Call Outbound Type
+- JIT Call Outbound Type Text
+- JIT Call Usage of Message Determination
+- JIT Call Usage of Message Determination Text
+- JIT Call Summarization Strategy
+- JIT Call Summarization Strategy Text
+- CDS Views for Repetitive Manufacturing
+
+- Repetitive Manufacturing Profile
+- Repetitive Manufacturing Profile - Value Help
+- Product Cost Controlling Order in Repetitive Manufacturing
+- Product Cost Controlling Order Item in Repetitive Mfg
+- Repetitive Manufacturing Confirmation
+- Processing Type for Confirmation in Repetitive Manufacturing
+- Reversal Type for Confirmation in Repetitive Manufacturing
+- Batch Characteristics of Confirmation in Repetitive Mfg
+- Material Document Item of Confirmation in Repetitive Mfg
+- CDS Views for Just-in-Time Supply to Customer
+
+- CDS Views for Just-in-Time Inbound Call
+
+- JIT Call Header
+- JIT Call Component Group
+- JIT Call Component Material
+- JIT Call Component Document Reference
+- JIT Inbound Call Action Log
+- JIT Inbound Call Document Reference
+- JIT Inbound Call Component Group Document Reference
+- JIT Inbound Call Reference Text
+- JIT Inbound Call Component Group Reference Text
+- JIT Inbound Call Component Material Reference Text
+- JIT Inbound Call Component Messages
+- JIT Inbound Call Component Raw Material
+- CDS Views for Just-In-Time Customer Master
+
+- JIT Customer
+- JIT Customer External Status
+- JIT Customer Reference Type
+- JIT Customer Supply Area
+- JIT Customer Supply Area Description
+- CDS Views for Just-In-Time Supply Control
+
+- JIT Supply Control
+- JIT Supply Control Description
+- JIT Supply Control Tolerance
+- CDS Views for Just-In-Time Packing Group Specification
+
+- JIT Packing Group Definition
+- JIT Packing Group Cell Definition
+- JIT Packing Group Definition Hierarchy
+- JIT Packing Group Slot Group Content
+- JIT Packing Group Definition - Text
+- CDS Views for Just-In-Time Delivery Sequence Group
+
+- Delivery Sequence Group
+- Delivery Sequence Group Description
+- Delivery Sequence Group Packing Group Definition
+- Delivery Sequence Group Schedule Entry
+- Delivery Sequence Group Scheduling Activity
+- Delivery Sequence Group Sequence Number Check
+- Delivery Sequence Group Number Settings
+- Delivery Sequence Group Supply Control Assignment
+- CDS Views for Just-In-Time Packing Group
+
+- JIT Packing Group
+- JIT Packing Group Slot
+- JIT Packing Group Slot Content
+- JIT Packing Group Slot Content Historical Reference
+- JIT Packing Group Action Log
+- JIT Packing Group Consumption
+- JIT Packing Group Document Reference
+- CDS Views for Just-in-Time Production Confirmation Profile
+
+- JIT Production Confirmation Profile
+- JIT Production Confirmation Profile – Text
+- Production Confirmation Profile - Value Help
+- CDS Views for Quality Management
+
+- CDS Views for Quality Planning
+
+- Definition of Catalogs
+- Definition of Code Groups
+- Inspection Code Group (Value Help)
+- Definition of Code Groups for Characteristic Attributes
+- Characteristic Attribute Code Group (Value Help)
+- Definition of Codes
+- Inspection Code (Value Help)
+- Definition of Selected Sets
+- Inspection Selected Set (Value Help)
+- Selected Sets for Characteristic Attributes
+- Selected Set for Characteristic Attribute (Value Help)
+- Definition of Codes for Characteristic Attributes
+- Characteristic Attribute Code (Value Help)
+- Assignment of Codes for Characteristic Attributes
+- Catalog of Configurable Codes
+- Catalog of Configurable Codes – Text
+- Code Group of Configurable Codes
+- Code Group of Configurable Codes – Text
+- Code of Configurable Codes
+- Code of Configurable Codes – Text
+- Version of Master Inspection Characteristic
+- Characteristic Category
+- Inspection Characteristic Type
+- Assignment of Catalogs and Code Groups to Master Inspection Characteristic
+- Additional Catalog of Master Inspection Characteristic
+- Additional Code Group of Master Inspection Characteristic
+- Print Control of Master Inspection Characteristic
+- Transfer Type of Master Inspection Characteristic
+- Inspection Tolerance Specification
+- Inspection Method Version
+- Inspection Method (Value Help)
+- Inspector Qualification
+- Inspector Qualification (Value Help)
+- Dynamic Modification Rule
+- Dynamic Modification Rule (Value Help)
+- Inspection Stage
+- Sampling Procedure
+- Sampling Procedure (Value Help)
+- Sampling Scheme
+- Sampling Scheme Item
+- Sampling Scheme Instruction
+- Inspection Severity
+- Inspection Severity (Value Help)
+- Sample Determination Rule
+- Sampling Type
+- Usage of Multiple Samples
+- Valuation Mode for Inspection Characteristic
+- Inspection Point Field Combination
+- Quality Management Control Key in Procurement
+- Quality Management Control Key (Value Help)
+- Procurement Block
+- Quality Management System
+- Target QM System for Supplier
+- Quality Management System For Supplier (Value Help)
+- QM System Assignment and QM System Requirements
+- Settings for Inspection Type in Product
+- Material Authorization Group for Quality Management
+- Material Authorization Group for Quality Management (Value Help)
+- Authorization Group for Quality Master Data
+- Quality Certificate Type
+- Inspection Plan
+- Version of Inspection Plan
+- Version of Material Assignment in Inspection Plan
+- Version of Inspection Plan Operation
+- Version of Inspection Plan Characteristic
+- Quality Info Record in Procurement
+- CDS Views for Quality Inspection
+
+- Inspection Lot
+- Inspection Lot (Value Help)
+- Inspection Lot Long Text
+- Inspection Lot Usage Decision
+- Inspection Lot Usage Decision Long Text
+- Inspection Lot Status
+- Definition of Inspection Lot Origins
+- Settings for Inspection Lot Origins
+- Assignments of Inspection Types to Inspection Lot Origins
+- Definition of Inspection Types
+- Inspection Type (Value Help)
+- Inspection Operation
+- Inspection Operation (Value Help)
+- Status of an Inspection Operation
+- Characteristic in Inspection Lot
+- Inspection Result (Summarized Recording)
+- Inspection Result Value (Single Values)
+- Inspection Result Attributes
+- Inspection Result Origin
+- Inspection Result Status
+- Inspection Scope
+- Inspection Points
+- Inspection Point Type
+- Inspection Characteristics for an Inspection Point
+- Inspection Result for an Inspection Point
+- Material Document Item Reference in Inspection Lot
+- Reference Type of Material Document Item in Inspection Lot
+- Documentation Required for Inspection Results
+- Weighting of Inspection Characteristics
+- Recording Type
+- Characteristic Result Calculation
+- Usage Decision Codes
+- Usage Decision Code (Value Help)
+- Usage D
+
+...[2888 lines truncated]
